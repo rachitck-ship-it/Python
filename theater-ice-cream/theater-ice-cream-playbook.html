@@ -1,0 +1,2343 @@
+<title>THEATER Ice Cream Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,800;1,6..96,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* ------------------------------------------------------------------
+   THEATER ICE CREAM — Format & Fit-out Playbook
+   Deliberately single-world: this deck is a darkened auditorium.
+   Every colour is painted explicitly so it holds on any host ground.
+   Drawing sheets invert to lit playbill paper so elevations stay
+   printable and legible.
+------------------------------------------------------------------- */
+:root{
+  --velvet:#2A0A0C;        /* house-dark, red-biased near black */
+  --velvet-2:#1B0507;      /* deeper, for the pit */
+  --lacquer:#7B1113;       /* the facade oxblood */
+  --lacquer-lt:#A2201F;
+  --footlight:#FF5A2B;     /* the neon halo behind the sign */
+  --brass:#C89B3C;
+  --brass-lt:#E7C878;
+  --ivory:#EDE0CB;         /* playbill paper */
+  --paper:#F2E7D2;
+  --paper-2:#E4D5B8;
+  --ink:#3B2016;           /* drawing ink, warm brown-black */
+  --ink-soft:#7A5C4C;      /* warm neutral, biased to lacquer */
+  --pistachio:#93B08A;
+  --strawberry:#E8A9A0;
+  --rule:rgba(200,155,60,.28);
+  --rule-paper:rgba(59,32,22,.22);
+
+  --f-display:"Alfa Slab One","Rockwell","Courier Bold",serif;
+  --f-play:"Bodoni Moda","Didot","Times New Roman",serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--velvet);
+  background-image:
+    radial-gradient(120% 70% at 50% -10%, rgba(255,90,43,.16), transparent 60%),
+    radial-gradient(90% 60% at 50% 110%, rgba(123,17,19,.35), transparent 62%);
+  background-attachment:fixed;
+  color:var(--ivory);
+  font-family:var(--f-body);
+  font-size:16.5px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:var(--brass-lt)}
+:focus-visible{outline:2.5px solid var(--footlight);outline-offset:3px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.stack{display:flex;flex-direction:column}
+
+/* ---------- marquee bulb strip ---------- */
+.bulbs{display:flex;gap:0;justify-content:center;align-items:center;padding:10px 0;overflow:hidden}
+.bulbs i{
+  width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin:0 9px;
+  background:var(--brass);box-shadow:0 0 10px 2px rgba(255,150,60,.55);
+  animation:chase 1.8s linear infinite;
+}
+.bulbs i:nth-child(3n+2){animation-delay:.6s}
+.bulbs i:nth-child(3n+3){animation-delay:1.2s}
+@keyframes chase{
+  0%,45%{background:#F7DFA6;box-shadow:0 0 16px 4px rgba(255,160,70,.85)}
+  46%,100%{background:#6B4E20;box-shadow:0 0 6px 1px rgba(255,150,60,.18)}
+}
+@media (prefers-reduced-motion:reduce){
+  .bulbs i{animation:none;background:#F0D294;box-shadow:0 0 12px 3px rgba(255,160,70,.5)}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:14px 0 66px;text-align:center;border-bottom:1px solid var(--rule)}
+.hero .frame{
+  border:1px solid var(--rule);border-top:none;
+  background:linear-gradient(180deg, rgba(123,17,19,.42), rgba(42,10,12,0) 78%);
+  padding:38px 24px 46px;position:relative;
+}
+.hero .mark{width:190px;height:auto;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 26px rgba(255,90,43,.75))}
+.eyebrow{
+  font-family:var(--f-mono);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--brass);margin:0 0 14px;
+}
+h1{
+  font-family:var(--f-display);font-weight:400;margin:0;
+  font-size:clamp(38px,8vw,86px);line-height:.94;letter-spacing:.01em;
+  color:#F6E7C4;text-wrap:balance;
+  text-shadow:0 0 34px rgba(255,90,43,.55), 0 2px 0 rgba(0,0,0,.5);
+}
+h1 .sub{display:block;font-family:var(--f-play);font-style:italic;font-weight:400;
+  font-size:clamp(17px,2.6vw,30px);letter-spacing:.16em;color:var(--brass-lt);
+  margin-top:16px;text-transform:uppercase;text-shadow:none}
+.hero p.lede{
+  max-width:62ch;margin:22px auto 0;color:rgba(237,224,203,.82);font-size:17px;
+}
+.metabar{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px;
+  font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+}
+.metabar span{border:1px solid var(--rule);padding:7px 13px;color:var(--brass);border-radius:2px}
+
+/* ---------- section scaffolding ---------- */
+section{padding:72px 0 12px}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
+.sec-kicker{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--footlight)}
+h2{
+  font-family:var(--f-display);font-weight:400;margin:0;
+  font-size:clamp(27px,4.4vw,46px);line-height:1.04;color:#F2E2BE;text-wrap:balance;
+}
+h2 em{font-family:var(--f-play);font-style:italic;color:var(--brass);font-size:.72em}
+.sec-head p{margin:2px 0 0;max-width:70ch;color:rgba(237,224,203,.78)}
+h3{font-family:var(--f-play);font-weight:600;font-size:22px;margin:0;color:var(--ivory);letter-spacing:.01em}
+
+/* ---------- act divider ---------- */
+.act{
+  margin:34px 0 30px;padding:26px 30px;border:1px solid var(--rule);
+  background:linear-gradient(100deg, rgba(123,17,19,.55), rgba(42,10,12,.25));
+  display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;border-radius:3px;
+}
+.act .roman{font-family:var(--f-display);font-size:clamp(34px,6vw,62px);color:var(--brass);line-height:.8}
+.act h2{font-size:clamp(24px,3.6vw,36px)}
+.act .why{margin:10px 0 0;color:rgba(237,224,203,.8);max-width:74ch}
+.act .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);color:var(--brass-lt);padding:5px 10px;border-radius:2px}
+
+/* ---------- drawing sheet (lit playbill paper) ---------- */
+.sheet{
+  background:var(--paper);color:var(--ink);border-radius:4px;margin:0 0 30px;
+  border:1px solid #CBB48C;
+  box-shadow:0 26px 60px -28px rgba(0,0,0,.85), 0 0 0 1px rgba(200,155,60,.18);
+  overflow:hidden;
+}
+.sheet-head{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between;
+  padding:20px 26px;border-bottom:1.5px solid var(--rule-paper);
+  background:linear-gradient(180deg,#F6EDDA,#EFE2C8);
+}
+.sheet-code{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;color:var(--lacquer);font-weight:600}
+.sheet-head h3{font-family:var(--f-display);font-size:clamp(20px,3vw,30px);color:var(--lacquer);font-weight:400;line-height:1.05}
+.sheet-head .oneline{font-family:var(--f-play);font-style:italic;font-size:15.5px;color:var(--ink-soft);flex:1 1 260px;min-width:220px}
+.sheet-draw{padding:8px 14px 0;background:var(--paper)}
+.sheet-draw svg{display:block;width:100%;height:auto}
+.drawcap{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);padding:4px 14px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+.sheet-body{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-top:1.5px solid var(--rule-paper)}
+.sheet-body>div{padding:24px 26px}
+.sheet-body>div+div{border-left:1.5px solid var(--rule-paper)}
+@media (max-width:860px){
+  .sheet-body{grid-template-columns:1fr}
+  .sheet-body>div+div{border-left:none;border-top:1.5px solid var(--rule-paper)}
+}
+.panel-title{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--lacquer);margin:0 0 14px;font-weight:600
+}
+dl.spec{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:14.3px}
+dl.spec dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding-top:3px}
+dl.spec dd{margin:0;color:var(--ink)}
+dl.spec dd b{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-weight:600;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;padding:5px 9px;border-radius:2px;
+  background:rgba(123,17,19,.09);border:1px solid rgba(123,17,19,.28);color:var(--lacquer)
+}
+.chip.k{background:rgba(147,176,138,.16);border-color:rgba(90,120,80,.4);color:#3F5A38}
+ul.notes{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14.3px}
+ul.notes li{padding-left:19px;position:relative;color:var(--ink)}
+ul.notes li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;
+  border:1.5px solid var(--lacquer);transform:rotate(45deg)}
+ul.notes li b{color:var(--lacquer)}
+.sheet-foot{
+  display:flex;flex-wrap:wrap;gap:0;border-top:1.5px solid var(--rule-paper);background:#E9DBC0;
+}
+.stat{flex:1 1 150px;padding:14px 20px;border-right:1px solid var(--rule-paper)}
+.stat:last-child{border-right:none}
+.stat .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);display:block}
+.stat .v{font-family:var(--f-mono);font-size:16px;font-weight:600;color:var(--lacquer);font-variant-numeric:tabular-nums;display:block;margin-top:3px}
+
+/* ---------- generic dark cards ---------- */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{
+  border:1px solid var(--rule);border-radius:3px;padding:22px;
+  background:linear-gradient(165deg, rgba(123,17,19,.30), rgba(42,10,12,.15));
+}
+.card h4{font-family:var(--f-play);font-weight:600;font-size:19px;margin:0 0 4px;color:#F3E3C1}
+.card .role{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--footlight);margin:0 0 12px}
+.card p{margin:0 0 10px;font-size:14.6px;color:rgba(237,224,203,.82)}
+.card ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:rgba(237,224,203,.78)}
+.card ul li{margin-bottom:5px}
+.card .cap{font-family:var(--f-mono);font-size:11.5px;color:var(--brass);letter-spacing:.06em;margin-top:14px;display:block;
+  border-top:1px solid var(--rule);padding-top:11px}
+
+/* ---------- swatches / materials ---------- */
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media (max-width:760px){.sw{grid-template-columns:repeat(3,1fr)}}
+.sw figure{margin:0}
+.sw .chipbox{height:78px;border-radius:3px;border:1px solid rgba(237,224,203,.22)}
+.sw figcaption{font-family:var(--f-mono);font-size:10.5px;line-height:1.5;margin-top:7px;color:rgba(237,224,203,.72);letter-spacing:.04em}
+.sw figcaption b{display:block;color:var(--brass-lt);letter-spacing:.1em;text-transform:uppercase;font-size:10px}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:rgba(42,10,12,.4)}
+table{border-collapse:collapse;width:100%;min-width:940px;font-size:14px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid rgba(200,155,60,.16);vertical-align:top}
+thead th{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--footlight);background:rgba(123,17,19,.42);position:sticky;top:0;white-space:nowrap
+}
+tbody th{font-family:var(--f-play);font-weight:600;font-size:15px;color:#F2E2BE;white-space:nowrap}
+td{color:rgba(237,224,203,.8)}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--brass-lt);white-space:nowrap}
+tbody tr:hover{background:rgba(255,90,43,.06)}
+
+/* ---------- roadmap ---------- */
+.road{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--rule);margin-left:10px}
+.road li{list-style:none;position:relative;padding:0 0 30px 30px}
+.road li::before{
+  content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;
+  background:var(--velvet);border:2px solid var(--brass);box-shadow:0 0 12px rgba(255,90,43,.5)
+}
+.road .ph{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--footlight)}
+.road h4{font-family:var(--f-play);font-size:19px;margin:3px 0 6px;color:#F3E3C1;font-weight:600}
+.road p{margin:0;color:rgba(237,224,203,.78);font-size:14.6px;max-width:72ch}
+
+/* ---------- checklist ---------- */
+.check{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+@media (max-width:720px){.check{grid-template-columns:1fr}}
+.check > div{padding:20px 22px;border-bottom:1px solid rgba(200,155,60,.16)}
+.check > div:nth-child(odd){border-right:1px solid rgba(200,155,60,.16)}
+.check h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.check ul{margin:0;padding-left:17px;font-size:14.2px;color:rgba(237,224,203,.8)}
+.check ul li{margin-bottom:6px}
+
+.callout{
+  border:1px dashed rgba(200,155,60,.45);border-radius:3px;padding:18px 22px;margin:26px 0 0;
+  background:rgba(255,90,43,.06);font-size:14.4px;color:rgba(237,224,203,.85)
+}
+.callout b{color:var(--brass-lt)}
+footer{
+  margin-top:70px;padding:40px 0 60px;border-top:1px solid var(--rule);text-align:center;
+  font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,224,203,.5)
+}
+footer .horse{width:64px;margin:0 auto 16px;display:block;opacity:.75}
+hr.rule{border:none;border-top:1px solid var(--rule);margin:56px 0 0}
+</style>
+
+<!-- ============ SHARED DRAWING DEFS ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lacquer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A2201F"/><stop offset=".42" stop-color="#7B1113"/><stop offset="1" stop-color="#59090C"/>
+    </linearGradient>
+    <linearGradient id="lacquerH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5E0A0D"/><stop offset=".3" stop-color="#8E1719"/><stop offset=".55" stop-color="#A2201F"/><stop offset="1" stop-color="#630C0F"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0D89A"/><stop offset=".45" stop-color="#C89B3C"/><stop offset="1" stop-color="#8E6A22"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2E1417" stop-opacity=".92"/><stop offset=".5" stop-color="#5B2A24" stop-opacity=".8"/><stop offset="1" stop-color="#20090B" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFD9C8"/><stop offset="1" stop-color="#89AE9B"/>
+    </linearGradient>
+    <radialGradient id="warmpool" cx=".5" cy=".2" r=".85">
+      <stop offset="0" stop-color="#FFB775" stop-opacity=".85"/><stop offset=".55" stop-color="#FF5A2B" stop-opacity=".22"/><stop offset="1" stop-color="#FF5A2B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="terrazzo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6EADB"/><stop offset="1" stop-color="#DFCBB4"/>
+    </linearGradient>
+    <pattern id="grid100" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#3B2016" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <pattern id="checker" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#EFE1C6"/>
+      <rect width="14" height="14" fill="#7B1113" fill-opacity=".8"/>
+      <rect x="14" y="14" width="14" height="14" fill="#7B1113" fill-opacity=".8"/>
+    </pattern>
+    <pattern id="fluted" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#3A1A1C" fill-opacity=".85"/>
+      <rect width="4" height="10" fill="#5C2C2A" fill-opacity=".8"/>
+    </pattern>
+    <filter id="halo" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feFlood flood-color="#FF6A34" flood-opacity=".9"/>
+      <feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- THE ROCKING HORSE — house mark -->
+    <symbol id="horse" viewBox="0 0 240 180">
+      <g fill="currentColor">
+        <path d="M22 132C90 178 150 178 218 132l0 12c-68 46-128 46-196 0z"/>
+        <path d="M96 92l18 2-22 54-18-2z"/><path d="M110 94l12 2-18 52-12 0z" opacity=".62"/>
+        <path d="M150 92l16-2 16 56-18 2z"/><path d="M140 94l10 0 14 54-12 0z" opacity=".62"/>
+        <path d="M78 74c0-16 18-24 44-24 28 0 50 8 54 22 4 14-12 26-44 28-32 2-54-8-54-26z"/>
+        <path d="M84 66C74 52 64 40 56 28l26-10c8 16 18 32 26 42z"/>
+        <path d="M58 30C44 22 26 26 20 38c-5 10 4 18 16 15l30-9z"/>
+        <path d="M62 20l4-16 10 18z"/>
+        <path d="M74 12c18 8 28 28 30 50-8-16-20-30-36-36z" opacity=".78"/>
+        <path d="M172 66c20-16 40-18 54-10-16 4-28 16-34 32-4 10-12 16-20 10 8-10 6-24 0-32z"/>
+      </g>
+      <path d="M110 56c12-6 34-6 48 2l-2 10c-14-6-34-6-46-2z" fill="#000" fill-opacity=".3"/>
+      <circle cx="42" cy="38" r="3.4" fill="#2A0A0C"/>
+      <circle cx="26" cy="43" r="2" fill="#2A0A0C" fill-opacity=".55"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ HERO ============ -->
+<div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="frame">
+      <svg class="mark" viewBox="0 0 240 180" role="img" aria-label="The THEATER rocking horse mark" style="color:#E7C878"><use href="#horse"/></svg>
+      <p class="eyebrow">Format &amp; Fit-out Pack &middot; Confidential</p>
+      <h1>THEATER<span class="sub">Ice Cream &middot; Eleven Ways to Open a Door</span></h1>
+      <p class="lede">One house, one horse, one glow — scaled from a 1.2&nbsp;m trolley inside an existing store to a 7.2&nbsp;m flagship on the high street. Every sheet below is drawn to scale, dimensioned in millimetres, and specified so a fit-out contractor can price it without a second call.</p>
+      <div class="metabar">
+        <span>4 Requested Formats</span><span>12 Drawn Options</span><span>7 Additional Routes</span><span>Rev A &middot; Aug 2026</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOUSE STYLE ============ -->
+<section id="house">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">Before the curtain</p>
+      <h2>The House Style <em>— what stays identical at every size</em></h2>
+      <p>Eleven formats only read as one brand if a fixed kit travels between them. These six elements are non-negotiable and are repeated on every drawing that follows. Everything else — footprint, seating, menu depth — flexes.</p>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:26px">
+      <div class="card">
+        <p class="role">Element 01</p>
+        <h4>The halo horse</h4>
+        <p>The rocking horse always sits above the transaction point, always halo-lit, never printed flat. It is the single thing a guest recognises from across a mall atrium.</p>
+        <span class="cap">Min. height 300 mm &middot; Max 1,200 mm</span>
+      </div>
+      <div class="card">
+        <p class="role">Element 02</p>
+        <h4>The proscenium</h4>
+        <p>Every format frames its service opening in an arch — cut into a wall, built as a portal, or folded out of a truck flank. The arch is what makes a counter a stage.</p>
+        <span class="cap">Radius = ½ opening width</span>
+      </div>
+      <div class="card">
+        <p class="role">Element 03</p>
+        <h4>The bulb line</h4>
+        <p>Warm 2200 K lamps at 150 mm centres trace the arch or the roofline. On a chase driver they animate; on a dimmer they idle. This is the format's heartbeat.</p>
+        <span class="cap">G45 E14 2 W &middot; 2200 K amber</span>
+      </div>
+      <div class="card">
+        <p class="role">Element 04</p>
+        <h4>Oxblood lacquer</h4>
+        <p>High-gloss PU on 18 mm MDF, matched to the existing storefront. Gloss is the point — it carries the reflected bulb line and reads wet, like the product.</p>
+        <span class="cap">RAL 3005 &middot; 90% gloss, PU</span>
+      </div>
+      <div class="card">
+        <p class="role">Element 05</p>
+        <h4>Antique brass</h4>
+        <p>PVD antique brass on 1.2 mm SS for all trims, grilles, footrails and the ticket-window surround. Never chrome, never raw gold anodise.</p>
+        <span class="cap">PVD antique &middot; 12 mm inlay</span>
+      </div>
+      <div class="card">
+        <p class="role">Element 06</p>
+        <h4>The playbill</h4>
+        <p>Menus are set as 19th-century bills — Bodoni, centred, ruled, on cream stock. Flavours are billed as an ACT, not listed as a range.</p>
+        <span class="cap">Cream 300 gsm &middot; A2 / A3 / A4</span>
+      </div>
+    </div>
+
+    <p class="panel-title" style="color:var(--footlight)">Palette — lift these hex and RAL values straight into the vendor drawing</p>
+    <div class="sw" style="margin-bottom:34px">
+      <figure><div class="chipbox" style="background:linear-gradient(160deg,#A2201F,#59090C)"></div>
+        <figcaption><b>Lacquer Oxblood</b>#7B1113 &middot; RAL 3005<br>Facade, portal, counter body</figcaption></figure>
+      <figure><div class="chipbox" style="background:linear-gradient(160deg,#FF8A4B,#E8410F)"></div>
+        <figcaption><b>Footlight</b>#FF5A2B<br>Halo glow, neon secondary</figcaption></figure>
+      <figure><div class="chipbox" style="background:linear-gradient(160deg,#F0D89A,#8E6A22)"></div>
+        <figcaption><b>Antique Brass</b>#C89B3C &middot; PVD<br>Trim, grille, lettering, rail</figcaption></figure>
+      <figure><div class="chipbox" style="background:linear-gradient(160deg,#F6EEDC,#E0CFAE)"></div>
+        <figcaption><b>Playbill Ivory</b>#EDE0CB &middot; RAL 1013<br>Menu stock, soffit, tile</figcaption></figure>
+      <figure><div class="chipbox" style="background:linear-gradient(160deg,#B0C9A6,#7C9A73)"></div>
+        <figcaption><b>Pistachio</b>#93B08A<br>Product accent, cold-case liner</figcaption></figure>
+      <figure><div class="chipbox" style="background:linear-gradient(160deg,#F2C0B8,#D98D82)"></div>
+        <figcaption><b>Strawberry Velvet</b>#E8A9A0<br>Curtain lining, packaging</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET SIGN-01</span>
+          <h3>The Halo Horse — Construction Detail</h3></div>
+        <p class="oneline">The one component that must be identical on a food truck and a flagship. Build it once, order it eleven times.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 438" role="img" aria-label="Front elevation and section detail of the halo-lit rocking horse sign">
+          <rect width="1200" height="470" fill="#F2E7D2"/><rect width="1200" height="470" fill="url(#grid100)"/>
+
+          <!-- ===== FRONT ELEVATION ===== -->
+          <text x="46" y="34" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#7B1113">A &nbsp;FRONT ELEVATION</text>
+          <rect x="46" y="52" width="600" height="330" rx="3" fill="url(#lacquer)"/>
+          <rect x="46" y="52" width="600" height="330" rx="3" fill="none" stroke="#8E6A22" stroke-width="2"/>
+          <ellipse cx="346" cy="150" rx="210" ry="110" fill="url(#warmpool)"/>
+          <g filter="url(#halo)"><use href="#horse" x="266" y="72" width="160" height="120" style="color:#F0D89A"/></g>
+          <text x="346" y="248" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="52" fill="#F0D89A" filter="url(#softglow)">THEATER</text>
+          <line x1="176" y1="272" x2="516" y2="272" stroke="#C89B3C" stroke-width="1.5"/>
+          <text x="346" y="308" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="25" letter-spacing="11" fill="#E7C878">ICE CREAM</text>
+          <path d="M76 352h540" stroke="#F0D89A" stroke-width="7" stroke-dasharray="0 33" stroke-linecap="round" opacity=".95"/>
+
+          <!-- dimensions -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#7A5C4C" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="46" y1="404" x2="646" y2="404"/><line stroke="#7A5C4C" stroke-width="1" x1="46" y1="396" x2="46" y2="412"/><line stroke="#7A5C4C" stroke-width="1" x1="646" y1="396" x2="646" y2="412"/>
+            <text x="346" y="422" text-anchor="middle" fill="#3B2016">1800 OVERALL SIGN BOX</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="716" y1="52" x2="716" y2="382"/><line stroke="#7A5C4C" stroke-width="1" x1="708" y1="52" x2="724" y2="52"/><line stroke="#7A5C4C" stroke-width="1" x1="708" y1="382" x2="724" y2="382"/>
+            <text x="730" y="222" fill="#3B2016">990</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="666" y1="72" x2="666" y2="192"/><line stroke="#7A5C4C" stroke-width="1" x1="658" y1="72" x2="674" y2="72"/><line stroke="#7A5C4C" stroke-width="1" x1="658" y1="192" x2="674" y2="192"/>
+            <text x="678" y="128" fill="#3B2016">360</text>
+            <text x="676" y="143" fill="#7A5C4C">HORSE</text>
+            <text x="676" y="252" fill="#3B2016">260 CAP</text>
+          </g>
+
+          <!-- ===== SECTION ===== -->
+          <text x="760" y="34" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#7B1113">B &nbsp;SECTION THRO' LETTER</text>
+          <!-- wall -->
+          <rect x="760" y="52" width="46" height="330" fill="#D9C6A6"/>
+          <g stroke="#7A5C4C" stroke-width="1" opacity=".55">
+            <path d="M760 62l46-10M760 92l46-10M760 122l46-10M760 152l46-10M760 182l46-10M760 212l46-10M760 242l46-10M760 272l46-10M760 302l46-10M760 332l46-10M760 362l46-10"/>
+          </g>
+          <text x="762" y="400" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7A5C4C">SUBSTRATE / MS FRAME</text>
+          <!-- glow wash on wall -->
+          <path d="M806 120c60 0 60 190 0 190z" fill="#FF5A2B" opacity=".2"/>
+          <!-- standoff spacer -->
+          <rect x="806" y="196" width="26" height="16" fill="#8E6A22"/>
+          <!-- letter can -->
+          <path d="M832 130h8v148h-8z" fill="#C89B3C"/>
+          <rect x="832" y="130" width="62" height="148" fill="none" stroke="#8E6A22" stroke-width="2"/>
+          <rect x="886" y="130" width="10" height="148" fill="url(#brass)"/>
+          <rect x="834" y="132" width="50" height="144" fill="#3A1A1C" opacity=".18"/>
+          <!-- LED module facing back -->
+          <g fill="#FF5A2B"><rect x="842" y="152" width="14" height="8" rx="2"/><rect x="842" y="196" width="14" height="8" rx="2"/><rect x="842" y="242" width="14" height="8" rx="2"/></g>
+          <g stroke="#FF5A2B" stroke-width="1.6" opacity=".8">
+            <path d="M840 156h-26M840 200h-26M840 246h-26"/>
+            <path d="M818 152l-8 4 8 4M818 196l-8 4 8 4M818 242l-8 4 8 4" fill="none"/>
+          </g>
+          <!-- callouts -->
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016">
+            <g stroke="#7A5C4C" stroke-width="1">
+              <path d="M896 140h58" fill="none"/><path d="M849 116v-16h105" fill="none"/><path d="M819 214v52h-46" fill="none"/><path d="M888 300v14h66" fill="none"/>
+            </g>
+            <text x="958" y="144">3 mm BRASS PVD FACE</text>
+            <text x="958" y="104">60 mm FABRICATED RETURN</text>
+            <text x="660" y="270" text-anchor="start">24 V 2700 K</text>
+            <text x="660" y="284" text-anchor="start">LED MODULE</text>
+            <text x="958" y="318">30 mm STANDOFF</text>
+            <text x="958" y="332" fill="#7A5C4C">= HALO DEPTH</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="806" y1="404" x2="896" y2="404"/><line stroke="#7A5C4C" stroke-width="1" x1="806" y1="396" x2="806" y2="412"/><line stroke="#7A5C4C" stroke-width="1" x1="896" y1="396" x2="896" y2="412"/>
+            <text x="851" y="424" text-anchor="middle">90 TOTAL PROJECTION</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>A: Front elevation 1:12 &middot; B: Section 1:2 &middot; all dimensions in mm</span><span>SIGN-01 &middot; Rev A</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Fabrication specification</p>
+          <dl class="spec">
+            <dt>Face</dt><dd>3 mm brass sheet, PVD antique finish, hand-brushed grain running horizontally. No lacquer topcoat on the face.</dd>
+            <dt>Returns</dt><dd><b>60 mm</b> fabricated brass, mitred and silver-soldered at every corner — no visible rivets on the horse profile.</dd>
+            <dt>Back</dt><dd>5 mm opal acrylic, LED modules mounted internally firing rearward.</dd>
+            <dt>Illumination</dt><dd>24 V constant-voltage, <b>2700 K</b>, CRI&nbsp;&gt;&nbsp;85, 14 W/m. IP65 on all exterior and truck applications.</dd>
+            <dt>Standoff</dt><dd><b>30 mm</b> concealed brass spacers. This gap is the halo — do not reduce it to sit the sign flush.</dd>
+            <dt>Substrate</dt><dd>Wall must be finished in RAL 3005 gloss <em>before</em> the sign is mounted. The glow is only as good as what it lands on.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Scaling rules &amp; vendor notes</p>
+          <ul class="notes">
+            <li><b>Three sizes only.</b> 360 mm horse (carts, RMUs, trucks) &middot; 600 mm (pop-ups, shop-in-shop) &middot; 1,200 mm (high street). Tooling once per size.</li>
+            <li><b>Horse always leads.</b> Where the format is too small for the full lock-up, drop "ICE CREAM" first, then "THEATER". Never drop the horse.</li>
+            <li><b>Indoor variant</b> may switch the 30 mm standoff to 20 mm and drop to IP20 — everything else stays identical.</li>
+            <li><b>Do not outline-neon the horse.</b> The reference storefront reads as a glow, not a tube. Halo only.</li>
+            <li>Order all eleven site kits from a single fabricator. Colour-match brass across a batch is impossible to fix later.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Sizes tooled</span><span class="v">3</span></div>
+        <div class="stat"><span class="k">Lead time</span><span class="v">18–22 days</span></div>
+        <div class="stat"><span class="k">Unit cost band</span><span class="v">₹38k – ₹1.6L</span></div>
+        <div class="stat"><span class="k">Connected load</span><span class="v">45–190 W</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="rule">
+
+<!-- ============ ACT I ============ -->
+<section id="act1">
+  <div class="wrap">
+    <div class="act">
+      <div class="roman">I</div>
+      <div>
+        <p class="sec-kicker">Format 01 &middot; Shop-in-shop</p>
+        <h2>Within the Store</h2>
+        <p class="why">The cheapest ice cream you will ever sell, because the rent, the staff, the footfall and the brand recall are already paid for. This is also your live test kitchen — run the flavour programme here for eight weeks before a single standalone lease is signed.</p>
+        <div class="tags"><span class="tag">Lowest capex</span><span class="tag">No new rent</span><span class="tag">Raises store dwell time</span><span class="tag">Flavour R&amp;D lab</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- I-A ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET I-A</span><h3>The Concession</h3></div>
+        <p class="oneline">A 2.4&nbsp;m proscenium bay cut into the store's own wall. The most permanent, most photographed option.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 814" role="img" aria-label="Front elevation of a 2400 mm recessed ice cream concession bay inside an existing store">
+          <rect width="1200" height="800" fill="#F2E7D2"/><rect width="1200" height="800" fill="url(#grid100)"/>
+          <!-- host store wall -->
+          <rect x="138" y="60" width="924" height="660" fill="#E6D6BC"/>
+          <g stroke="#7A5C4C" stroke-opacity=".25" stroke-width="1"><path d="M138 60v660M1062 60v660M138 60h924"/></g>
+          <rect x="0" y="720" width="1200" height="80" fill="#DCC9AC"/>
+          <line x1="0" y1="720" x2="1200" y2="720" stroke="#3B2016" stroke-width="1.6"/>
+          <!-- glow pool -->
+          <ellipse cx="600" cy="430" rx="360" ry="330" fill="url(#warmpool)"/>
+          <!-- recess -->
+          <rect x="336" y="126" width="528" height="594" fill="url(#lacquerH)"/>
+          <!-- fluted backlit back wall -->
+          <rect x="392" y="290" width="416" height="430" fill="url(#fluted)"/>
+          <rect x="392" y="290" width="416" height="430" fill="#FF5A2B" opacity=".12"/>
+          <!-- backlit playbill menu -->
+          <rect x="496" y="334" width="208" height="62" rx="2" fill="#F2E7D2" opacity=".95"/>
+          <text x="600" y="354" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="12" letter-spacing="3" fill="#7B1113">THIS WEEK'S BILL</text>
+          <g stroke="#7B1113" stroke-opacity=".45" stroke-width="1"><path d="M510 366h180M510 378h180M510 390h140"/></g>
+          <!-- brass back shelf with cones + pints -->
+          <rect x="424" y="396" width="352" height="5" fill="url(#brass)"/>
+          <g fill="#E0C79B"><path d="M430 396l10-30 10 30zM454 396l10-30 10 30zM478 396l10-30 10 30z"/></g>
+          <g><rect x="712" y="368" width="20" height="28" rx="3" fill="#EDE0CB"/><rect x="736" y="368" width="20" height="28" rx="3" fill="#E8A9A0"/><rect x="760" y="368" width="20" height="28" rx="3" fill="#93B08A"/></g>
+          <!-- pendants -->
+          <g stroke="#C89B3C" stroke-width="1.5"><path d="M460 258v58M740 258v58"/></g>
+          <circle cx="460" cy="330" r="13" fill="#FFD9A0" filter="url(#softglow)"/><circle cx="740" cy="330" r="13" fill="#FFD9A0" filter="url(#softglow)"/>
+          <!-- proscenium arch frame -->
+          <path d="M402 720V456a198 198 0 0 1 396 0v264" fill="none" stroke="#A2201F" stroke-width="22"/>
+          <path d="M391 720V456a209 209 0 0 1 418 0v264" fill="none" stroke="#C89B3C" stroke-width="2.5"/>
+          <path d="M413 720V456a187 187 0 0 1 374 0v264" fill="none" stroke="#C89B3C" stroke-width="2"/>
+          <!-- bulb line on arch -->
+          <path d="M402 720V456a198 198 0 0 1 396 0v264" fill="none" stroke="#F7E3AE" stroke-width="7" stroke-dasharray="0 33" stroke-linecap="round" filter="url(#softglow)"/>
+          <!-- velvet valance, clipped to the arch head -->
+          <clipPath id="archIA"><path d="M402 720V456a198 198 0 0 1 396 0v264z"/></clipPath>
+          <g clip-path="url(#archIA)">
+            <path d="M380 240h440v62q-27.5 30-55 0t-55 0-55 0-55 0-55 0-55 0-55 0-55 0z" fill="#8E2A2C"/>
+            <path d="M380 302q27.5 30 55 0t55 0 55 0 55 0 55 0 55 0 55 0 55 0" fill="none" stroke="#C89B3C" stroke-width="2"/>
+          </g>
+          <!-- counter -->
+          <rect x="402" y="511" width="396" height="209" fill="url(#lacquer)"/>
+          <g stroke="#C89B3C" stroke-width="1.6" opacity=".85"><path d="M402 545h396M402 690h396M534 511v209M666 511v209"/></g>
+          <rect x="396" y="500" width="408" height="12" rx="2" fill="url(#terrazzo)"/>
+          <rect x="402" y="706" width="396" height="14" fill="url(#brass)"/>
+          <!-- footrail -->
+          <g stroke="#C89B3C" stroke-width="5" stroke-linecap="round"><path d="M388 676h424"/></g>
+          <g stroke="#8E6A22" stroke-width="3"><path d="M410 676v44M790 676v44"/></g>
+          <!-- display cabinet -->
+          <rect x="413" y="404" width="374" height="96" fill="url(#glass)"/>
+          <rect x="413" y="404" width="374" height="96" fill="none" stroke="#C89B3C" stroke-width="2.5"/>
+          <g>
+            <rect x="424" y="452" width="52" height="40" rx="5" fill="#E8A9A0"/><rect x="484" y="452" width="52" height="40" rx="5" fill="#93B08A"/>
+            <rect x="544" y="452" width="52" height="40" rx="5" fill="#F0E2C6"/><rect x="604" y="452" width="52" height="40" rx="5" fill="#6B4423"/>
+            <rect x="664" y="452" width="52" height="40" rx="5" fill="#E8B44A"/><rect x="724" y="452" width="52" height="40" rx="5" fill="#7E6B9E"/>
+          </g>
+          <path d="M413 404h374" stroke="#F7E3AE" stroke-width="4" stroke-dasharray="0 26" stroke-linecap="round" opacity=".9"/>
+          <!-- fascia lock-up -->
+          <rect x="336" y="60" width="528" height="66" fill="#5E0A0D"/>
+          <g filter="url(#halo)"><use href="#horse" x="374" y="58" width="80" height="60" style="color:#F0D89A"/></g>
+          <text x="480" y="107" font-family="Alfa Slab One, serif" font-size="30" letter-spacing="4" fill="#F3DFA8" filter="url(#softglow)">ICE CREAM</text>
+
+          <!-- dimensions -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="336" y1="752" x2="864" y2="752"/><line stroke="#7A5C4C" stroke-width="1" x1="336" y1="744" x2="336" y2="760"/><line stroke="#7A5C4C" stroke-width="1" x1="864" y1="744" x2="864" y2="760"/>
+            <text x="600" y="770" text-anchor="middle">2400 BAY OPENING</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="138" y1="782" x2="1062" y2="782"/><line stroke="#7A5C4C" stroke-width="1" x1="138" y1="774" x2="138" y2="790"/><line stroke="#7A5C4C" stroke-width="1" x1="1062" y1="774" x2="1062" y2="790"/>
+            <text x="600" y="798" text-anchor="middle" fill="#7A5C4C">4200 HOST WALL RUN</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="894" y1="511" x2="894" y2="720"/><line stroke="#7A5C4C" stroke-width="1" x1="886" y1="511" x2="902" y2="511"/><line stroke="#7A5C4C" stroke-width="1" x1="886" y1="720" x2="902" y2="720"/>
+            <text x="910" y="620">950 SERVE HT</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="990" y1="126" x2="990" y2="720"/><line stroke="#7A5C4C" stroke-width="1" x1="982" y1="126" x2="998" y2="126"/><line stroke="#7A5C4C" stroke-width="1" x1="982" y1="720" x2="998" y2="720"/>
+            <text x="1006" y="430">2700 ARCH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="300" y1="404" x2="300" y2="500"/><line stroke="#7A5C4C" stroke-width="1" x1="292" y1="404" x2="308" y2="404"/><line stroke="#7A5C4C" stroke-width="1" x1="292" y1="500" x2="308" y2="500"/>
+            <text x="180" y="458">450 WELL</text>
+          </g>
+          <!-- leaders -->
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M600 268v-52h-260" fill="none"/><text x="152" y="212">VELVET VALANCE, CRUSHED</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M414 94h-70" fill="none" stroke-dasharray="3 3"/><text x="152" y="98">600 HALO HORSE</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M756 472h140" fill="none"/><text x="902" y="468">6-PAN POZZETTI WELL</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M792 506h104" fill="none"/><text x="902" y="510">20 mm TERRAZZO, PINK CHIP</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M800 676h96" fill="none"/><text x="902" y="680">BRASS FOOTRAIL Ø38</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M420 330h-84" fill="none"/><text x="152" y="334">BACKLIT PLAYBILL</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:45 &middot; all dimensions in mm</span><span>I-A &middot; The Concession</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Footprint</dt><dd><b>2400 × 1500 mm</b> — 40 sq ft of host floor, of which 900 mm is staff side.</dd>
+            <dt>Portal</dt><dd>18 mm MDF, PU gloss RAL 3005, 1800 mm opening with a 900 mm radius head. Brass double-reveal at 12 mm.</dd>
+            <dt>Cold</dt><dd>6-pan pozzetti well, −14 °C serve, plus one 300 L undercounter blast unit at −24 °C.</dd>
+            <dt>Power</dt><dd><b>3.5 kW</b>, single phase, dedicated 20 A circuit. Do not share with the host store's lighting bus.</dd>
+            <dt>Water</dt><dd>One 15 mm inlet + 40 mm gravity drain for the dipper well. If the host has no drain, spec a 20 L pump-out tank.</dd>
+            <dt>Ventilation</dt><dd>Condenser needs 250 mm clear rear plenum with a brass grille to the stockroom. Remote condenser if that is not available.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>It reads as architecture, not a kiosk.</b> Cut into the wall, it looks like it was always there — which is exactly what a heritage-feeling brand needs.</li>
+            <li><b>Two staff, one at a time.</b> The 900 mm staff aisle takes one server; a second can restock from the stockroom side without crossing the guest.</li>
+            <li><b>The valance is the cheap magic.</b> ₹28k of crushed velvet does more for the photograph than ₹2L of joinery.</li>
+            <li><b>Watch the drain.</b> This is the single most common reason a shop-in-shop slips four weeks. Confirm it before the joinery is released.</li>
+            <li>Best host positions: end of the customer journey, in line of sight from the till, never inside the fitting-room corridor.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Host area</span><span class="v">40 sq ft</span></div>
+        <div class="stat"><span class="k">Fit-out capex</span><span class="v">₹6.5 – 9.5 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹5 – 8 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">1 – 2</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">4 – 5 weeks</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- I-B ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET I-B</span><h3>The Curtain-Call Cart</h3></div>
+        <p class="oneline">A 1.2&nbsp;m brass trolley on locking casters. Wheels out at 4 p.m., parks by the till, and travels to every store you own.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 774" role="img" aria-label="Front elevation of a 1200 mm mobile ice cream trolley with a bulb-lit canopy">
+          <rect width="1200" height="760" fill="#F2E7D2"/><rect width="1200" height="760" fill="url(#grid100)"/>
+          <rect x="0" y="690" width="1200" height="70" fill="#DCC9AC"/>
+          <line x1="0" y1="690" x2="1200" y2="690" stroke="#3B2016" stroke-width="1.6"/>
+          <ellipse cx="600" cy="420" rx="330" ry="300" fill="url(#warmpool)"/>
+          <!-- canopy -->
+          <path d="M384 214h432l-18-58H402z" fill="url(#lacquer)"/>
+          <path d="M384 214h432l-18-58H402z" fill="none" stroke="#C89B3C" stroke-width="2"/>
+          <path d="M384 214h432v14c-30 0-30 20-54 20s-24-20-48-20-24 22-48 22-24-22-48-22-24 20-48 20-24-20-48-20-30 20-54 20-30-20-54-20z" fill="#8E2A2C"/>
+          <path d="M392 250h416" fill="none" stroke="#F7E3AE" stroke-width="7" stroke-dasharray="0 30" stroke-linecap="round" filter="url(#softglow)"/>
+          <g filter="url(#halo)"><use href="#horse" x="546" y="86" width="108" height="80" style="color:#F0D89A"/></g>
+          <text x="600" y="200" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="24" letter-spacing="3" fill="#F3DFA8" filter="url(#softglow)">THEATER</text>
+          <!-- masts -->
+          <g stroke="url(#brass)" stroke-width="8" stroke-linecap="round"><path d="M412 214v191M788 214v191"/></g>
+          <!-- counter top + pozzetti lids -->
+          <rect x="402" y="390" width="396" height="18" rx="3" fill="url(#terrazzo)"/>
+          <g fill="url(#brass)" stroke="#8E6A22" stroke-width="1.5">
+            <ellipse cx="470" cy="390" rx="34" ry="11"/><ellipse cx="556" cy="390" rx="34" ry="11"/>
+            <ellipse cx="642" cy="390" rx="34" ry="11"/><ellipse cx="728" cy="390" rx="34" ry="11"/>
+          </g>
+          <g fill="#8E6A22"><circle cx="470" cy="386" r="4"/><circle cx="556" cy="386" r="4"/><circle cx="642" cy="386" r="4"/><circle cx="728" cy="386" r="4"/></g>
+          <!-- cone stand -->
+          <g><rect x="828" y="352" width="6" height="56" fill="url(#brass)"/><path d="M818 352l14-42 14 42z" fill="#E0C79B"/><circle cx="832" cy="306" r="14" fill="#E8A9A0"/><circle cx="824" cy="298" r="10" fill="#F2C0B8"/></g>
+          <!-- body -->
+          <rect x="420" y="408" width="360" height="248" rx="4" fill="url(#lacquer)"/>
+          <rect x="420" y="408" width="360" height="248" rx="4" fill="none" stroke="#C89B3C" stroke-width="2.5"/>
+          <g stroke="#C89B3C" stroke-width="1.6" opacity=".9"><rect x="440" y="430" width="150" height="204" rx="3" fill="none"/><rect x="610" y="430" width="150" height="204" rx="3" fill="none"/></g>
+          <text x="515" y="546" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" letter-spacing="5" fill="#E7C878">EST.</text>
+          <g filter="url(#softglow)"><use href="#horse" x="655" y="490" width="60" height="45" style="color:#C89B3C"/></g>
+          <!-- casters -->
+          <g><circle cx="452" cy="672" r="17" fill="#3A1A1C"/><circle cx="452" cy="672" r="7" fill="url(#brass)"/>
+             <circle cx="748" cy="672" r="17" fill="#3A1A1C"/><circle cx="748" cy="672" r="7" fill="url(#brass)"/></g>
+          <g stroke="#8E6A22" stroke-width="5"><path d="M452 656v-4M748 656v-4"/></g>
+          <!-- push handle -->
+          <g stroke="url(#brass)" stroke-width="7" stroke-linecap="round" fill="none"><path d="M798 452h26a14 14 0 0 1 14 14v92"/></g>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="420" y1="714" x2="780" y2="714"/><line stroke="#7A5C4C" stroke-width="1" x1="420" y1="706" x2="420" y2="722"/><line stroke="#7A5C4C" stroke-width="1" x1="780" y1="706" x2="780" y2="722"/>
+            <text x="600" y="732" text-anchor="middle">1200 CART LENGTH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="860" y1="390" x2="860" y2="690"/><line stroke="#7A5C4C" stroke-width="1" x1="852" y1="390" x2="868" y2="390"/><line stroke="#7A5C4C" stroke-width="1" x1="852" y1="690" x2="868" y2="690"/>
+            <text x="876" y="544">1000 SERVE</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="930" y1="86" x2="930" y2="690"/><line stroke="#7A5C4C" stroke-width="1" x1="922" y1="86" x2="938" y2="86"/><line stroke="#7A5C4C" stroke-width="1" x1="922" y1="690" x2="938" y2="690"/>
+            <text x="946" y="390">2015 OVERALL</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="330" y1="156" x2="330" y2="250"/><line stroke="#7A5C4C" stroke-width="1" x1="322" y1="156" x2="338" y2="156"/><line stroke="#7A5C4C" stroke-width="1" x1="322" y1="250" x2="338" y2="250"/>
+            <text x="196" y="208">310 CANOPY</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M540 126h-190" fill="none" stroke-dasharray="3 3"/><text x="170" y="122">360 HALO HORSE</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M448 384h-96" fill="none"/><text x="170" y="380">4 × Ø210 POZZETTI</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M842 560h58" fill="none"/><text x="906" y="556">BRASS PUSH BAR</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M470 672h-118" fill="none"/><text x="170" y="676">Ø125 BRAKED CASTER ×4</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:33 &middot; all dimensions in mm</span><span>I-B &middot; The Curtain-Call Cart</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Footprint</dt><dd><b>1200 × 700 mm</b> body; 2015 mm to the top of the canopy. Clears a standard 2100 mm door head with the canopy removed on two thumbscrews.</dd>
+            <dt>Chassis</dt><dd>40 × 40 mm MS box welded frame, powder-coated, clad in 12 mm marine ply + PU gloss. Four Ø125 braked casters.</dd>
+            <dt>Cold</dt><dd>4-well pozzetti with a cold-plate compressor, or an eutectic drop-in holding −14 °C for 6 hours entirely unplugged.</dd>
+            <dt>Power</dt><dd><b>1.2 kW</b> on a single 6 A point, or fully battery-served for 6 hours in eutectic mode.</dd>
+            <dt>Water</dt><dd>None. 8 L fill-tank for the dipper well, 10 L waste caddy under the left door.</dd>
+            <dt>Signage</dt><dd>360 mm halo horse on the canopy front; 24 V driver concealed in the canopy void.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>It is the cheapest way to find out if this works.</b> One cart, three stores, six weeks, and you have real data before signing a lease.</li>
+            <li><b>Eutectic mode is the unlock.</b> Unplugged for six hours means it can trade in the mall atrium, at an event, or on the shop pavement — no power negotiation.</li>
+            <li><b>Build two, not one.</b> The second is your event and press unit, and it stops a service failure taking the format offline.</li>
+            <li><b>Menu discipline:</b> four flavours only. Cart formats die from over-assortment, not under-assortment.</li>
+            <li>Photographs better than anything else in this pack — a moving object under warm bulbs is the whole social media plan.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Host area</span><span class="v">14 sq ft</span></div>
+        <div class="stat"><span class="k">Build capex</span><span class="v">₹2.5 – 4 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹3 – 5 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">1</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">3 weeks</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- I-C ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET I-C</span><h3>The Interval Bar</h3></div>
+        <p class="oneline">3.6&nbsp;m of seated bar against the store's back wall. Turns a retail visit into a forty-minute one.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 774" role="img" aria-label="Front elevation of a 3600 mm seated ice cream bar with back-bar shelving and four stools">
+          <rect width="1200" height="760" fill="#F2E7D2"/><rect width="1200" height="760" fill="url(#grid100)"/>
+          <rect x="0" y="690" width="1200" height="70" fill="url(#checker)" opacity=".5"/>
+          <line x1="0" y1="690" x2="1200" y2="690" stroke="#3B2016" stroke-width="1.6"/>
+          <!-- host wall -->
+          <rect x="150" y="70" width="900" height="620" fill="#E6D6BC"/>
+          <ellipse cx="600" cy="380" rx="400" ry="320" fill="url(#warmpool)"/>
+          <!-- back bar -->
+          <rect x="186" y="120" width="828" height="318" fill="url(#lacquerH)"/>
+          <rect x="186" y="120" width="828" height="318" fill="none" stroke="#C89B3C" stroke-width="2.5"/>
+          <!-- mirrored arched niches -->
+          <g>
+            <path d="M232 438V262a62 62 0 0 1 124 0v176z" fill="#5C2C2A"/><path d="M232 438V262a62 62 0 0 1 124 0v176" fill="none" stroke="#C89B3C" stroke-width="2"/>
+            <path d="M418 438V262a62 62 0 0 1 124 0v176z" fill="#5C2C2A"/><path d="M418 438V262a62 62 0 0 1 124 0v176" fill="none" stroke="#C89B3C" stroke-width="2"/>
+            <path d="M604 438V262a62 62 0 0 1 124 0v176z" fill="#5C2C2A"/><path d="M604 438V262a62 62 0 0 1 124 0v176" fill="none" stroke="#C89B3C" stroke-width="2"/>
+            <path d="M790 438V262a62 62 0 0 1 124 0v176z" fill="#5C2C2A"/><path d="M790 438V262a62 62 0 0 1 124 0v176" fill="none" stroke="#C89B3C" stroke-width="2"/>
+          </g>
+          <g stroke="url(#brass)" stroke-width="4"><path d="M236 340h116M422 340h116M608 340h116M794 340h116"/></g>
+          <g fill="#EDE0CB"><rect x="252" y="308" width="18" height="32" rx="3"/><rect x="276" y="308" width="18" height="32" rx="3" fill="#E8A9A0"/><rect x="300" y="308" width="18" height="32" rx="3" fill="#93B08A"/></g>
+          <g fill="#E0C79B"><path d="M440 340l12-34 12 34zM466 340l12-34 12 34zM492 340l12-34 12 34z"/></g>
+          <g fill="#EDE0CB"><rect x="628" y="304" width="20" height="36" rx="3"/><rect x="654" y="304" width="20" height="36" rx="3" fill="#E8B44A"/><rect x="680" y="304" width="20" height="36" rx="3" fill="#6B4423"/></g>
+          <g fill="#E0C79B"><path d="M812 340l12-34 12 34zM838 340l12-34 12 34zM864 340l12-34 12 34z"/></g>
+          <path d="M232 250h682" fill="none" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 30" stroke-linecap="round" filter="url(#softglow)"/>
+          <!-- fascia lock-up -->
+          <rect x="186" y="120" width="828" height="76" fill="#5E0A0D"/>
+          <g filter="url(#halo)"><use href="#horse" x="424" y="118" width="96" height="72" style="color:#F0D89A"/></g>
+          <text x="540" y="175" font-family="Alfa Slab One, serif" font-size="34" letter-spacing="4" fill="#F3DFA8" filter="url(#softglow)">INTERVAL</text>
+          <!-- soft-serve column + machine -->
+          <g><rect x="880" y="380" width="70" height="58" rx="4" fill="#C9C2B4"/><rect x="880" y="380" width="70" height="58" rx="4" fill="none" stroke="#8E6A22" stroke-width="1.5"/><rect x="900" y="438" width="30" height="14" fill="#8E6A22"/></g>
+          <!-- bar counter -->
+          <rect x="168" y="452" width="864" height="238" fill="url(#lacquer)"/>
+          <rect x="160" y="438" width="880" height="16" rx="3" fill="url(#terrazzo)"/>
+          <g stroke="#C89B3C" stroke-width="1.6" opacity=".85"><path d="M168 486h864M168 664h864"/></g>
+          <g stroke="#C89B3C" stroke-width="5" stroke-linecap="round"><path d="M180 640h840"/></g>
+          <!-- stools -->
+          <g>
+            <g transform="translate(0,0)">
+              <rect x="262" y="536" width="76" height="16" rx="8" fill="#8E2A2C"/><rect x="294" y="552" width="12" height="138" fill="url(#brass)"/><ellipse cx="300" cy="690" rx="34" ry="8" fill="#8E6A22"/><rect x="272" y="612" width="56" height="7" rx="3" fill="url(#brass)"/>
+            </g>
+            <g transform="translate(160,0)">
+              <rect x="262" y="536" width="76" height="16" rx="8" fill="#8E2A2C"/><rect x="294" y="552" width="12" height="138" fill="url(#brass)"/><ellipse cx="300" cy="690" rx="34" ry="8" fill="#8E6A22"/><rect x="272" y="612" width="56" height="7" rx="3" fill="url(#brass)"/>
+            </g>
+            <g transform="translate(320,0)">
+              <rect x="262" y="536" width="76" height="16" rx="8" fill="#8E2A2C"/><rect x="294" y="552" width="12" height="138" fill="url(#brass)"/><ellipse cx="300" cy="690" rx="34" ry="8" fill="#8E6A22"/><rect x="272" y="612" width="56" height="7" rx="3" fill="url(#brass)"/>
+            </g>
+            <g transform="translate(480,0)">
+              <rect x="262" y="536" width="76" height="16" rx="8" fill="#8E2A2C"/><rect x="294" y="552" width="12" height="138" fill="url(#brass)"/><ellipse cx="300" cy="690" rx="34" ry="8" fill="#8E6A22"/><rect x="272" y="612" width="56" height="7" rx="3" fill="url(#brass)"/>
+            </g>
+          </g>
+          <!-- sundae on bar -->
+          <g><path d="M690 438l-10-30h32l-10 30z" fill="#EDE0CB"/><circle cx="696" cy="400" r="12" fill="#E8A9A0"/><circle cx="688" cy="392" r="8" fill="#F2C0B8"/></g>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="168" y1="722" x2="1032" y2="722"/><line stroke="#7A5C4C" stroke-width="1" x1="168" y1="714" x2="168" y2="730"/><line stroke="#7A5C4C" stroke-width="1" x1="1032" y1="714" x2="1032" y2="730"/>
+            <text x="600" y="740" text-anchor="middle">3600 BAR RUN</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1068" y1="438" x2="1068" y2="690"/><line stroke="#7A5C4C" stroke-width="1" x1="1060" y1="438" x2="1076" y2="438"/><line stroke="#7A5C4C" stroke-width="1" x1="1060" y1="690" x2="1076" y2="690"/>
+            <text x="1084" y="570">1050</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1120" y1="120" x2="1120" y2="690"/><line stroke="#7A5C4C" stroke-width="1" x1="1112" y1="120" x2="1128" y2="120"/><line stroke="#7A5C4C" stroke-width="1" x1="1112" y1="690" x2="1128" y2="690"/>
+            <text x="1000" y="112">2375 BACK BAR</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M232 300h-100" fill="none"/><text x="34" y="296">ARCHED MIRROR NICHE ×4</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M262 544h-130" fill="none"/><text x="34" y="540">4 × 750 STOOL @ 900 c/c</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M878 400h-40M838 400H132" fill="none" stroke-dasharray="3 3"/><text x="34" y="396">SOFT-SERVE TWIN HEAD</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:42 &middot; all dimensions in mm</span><span>I-C &middot; The Interval Bar</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Footprint</dt><dd><b>3600 × 2400 mm</b> including the seated zone — 95 sq ft, 4 covers.</dd>
+            <dt>Heights</dt><dd>Bar top <b>1050 mm</b>; stool seat 750 mm; footrail 220 mm off floor.</dd>
+            <dt>Back bar</dt><dd>Four arched antique-mirror niches, brass shelf at 1400 mm, concealed 2700 K strip behind the shelf nose.</dd>
+            <dt>Cold</dt><dd>8-pan well + twin-head soft-serve + 2-door undercounter. Soft-serve alone is <b>2.6 kW</b> and needs its own 16 A circuit.</dd>
+            <dt>Power</dt><dd><b>6.5 kW</b> total. This is the one in-store format that usually needs a load review with the mall or landlord.</dd>
+            <dt>Water</dt><dd>Mandatory: 15 mm inlet, 50 mm drain, and a 3-sink or dishwasher run for the soft-serve strip-down cycle.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>It changes the store's economics, not just its menu.</b> Four seats and a sundae keep a family in the building through the awkward decision-making hour.</li>
+            <li><b>Highest ticket of the three.</b> Coupes, floats and a coffee pairing lift average bill well above a cone-only counter.</li>
+            <li><b>Also the heaviest commitment.</b> Soft-serve demands a nightly 40-minute clean-down and a trained operator — do not open this format with part-time retail staff.</li>
+            <li><b>Sequence it third.</b> Prove demand with I-B, build I-A, and only then convert a back wall into I-C.</li>
+            <li>Mirror niches must be antique-finish, not clear. Clear mirror shows the back-of-house reflection and kills the set.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Host area</span><span class="v">95 sq ft</span></div>
+        <div class="stat"><span class="k">Fit-out capex</span><span class="v">₹12 – 18 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹9 – 14 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">2</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">6 – 7 weeks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="rule">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="figure" viewBox="0 0 60 180">
+    <g fill="currentColor"><circle cx="30" cy="18" r="14"/>
+    <path d="M30 34c-16 0-24 12-24 30v40h48V64c0-18-8-30-24-30z"/>
+    <path d="M14 100h14l-3 78h-12zM32 100h14l1 78h-12z"/></g>
+  </symbol>
+  <symbol id="figure2" viewBox="0 0 60 180">
+    <g fill="currentColor"><circle cx="28" cy="20" r="13"/>
+    <path d="M28 35c-14 0-22 10-22 26v18l-6 30h56l-6-30V61c0-16-8-26-22-26z"/>
+    <path d="M12 112h16l-4 66h-14zM34 112h15l4 66h-14z"/></g>
+  </symbol>
+</defs></svg>
+
+<!-- ============ ACT II ============ -->
+<section id="act2">
+  <div class="wrap">
+    <div class="act">
+      <div class="roman">II</div>
+      <div>
+        <p class="sec-kicker">Format 02 &middot; Standalone</p>
+        <h2>The High Street</h2>
+        <p class="why">This is where the brand becomes a destination rather than an add-on. It is also the only format that carries full rent, so the facade has to do the work of a media budget — which is exactly what the oxblood-and-halo language is built for.</p>
+        <div class="tags"><span class="tag">Highest brand equity</span><span class="tag">Full rent exposure</span><span class="tag">Sets the template</span><span class="tag">Needs a corner or a crowd</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- II-A ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET II-A</span><h3>The Playhouse</h3></div>
+        <p class="oneline">5.4&nbsp;m of frontage, arched doors, a blade sign and a bulb-lit canopy. The reference storefront, translated to ice cream.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 814" role="img" aria-label="Front elevation of a 5400 mm standalone high street ice cream parlour with arched doors, canopy and blade sign">
+          <rect width="1200" height="800" fill="#F2E7D2"/><rect width="1200" height="800" fill="url(#grid100)"/>
+          <rect x="0" y="740" width="1200" height="60" fill="#D6C2A4"/>
+          <g stroke="#7A5C4C" stroke-opacity=".3"><path d="M0 762h1200M0 782h1200M120 740v60M340 740v60M560 740v60M780 740v60M1000 740v60"/></g>
+          <line x1="0" y1="740" x2="1200" y2="740" stroke="#3B2016" stroke-width="1.6"/>
+          <ellipse cx="600" cy="450" rx="520" ry="380" fill="url(#warmpool)"/>
+          <!-- facade body -->
+          <rect x="150" y="40" width="900" height="700" fill="url(#lacquerH)"/>
+          <rect x="150" y="40" width="900" height="700" fill="none" stroke="#8E6A22" stroke-width="2"/>
+          <!-- cornice + upper fascia -->
+          <rect x="140" y="40" width="920" height="18" fill="url(#brass)"/>
+          <rect x="150" y="58" width="900" height="118" fill="#5E0A0D"/>
+          <g filter="url(#halo)"><use href="#horse" x="344" y="52" width="128" height="96" style="color:#F0D89A"/></g>
+          <text x="500" y="140" font-family="Alfa Slab One, serif" font-size="62" letter-spacing="2" fill="#F3DFA8" filter="url(#softglow)">THEATER</text>
+          <text x="600" y="172" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="16" letter-spacing="13" fill="#E7C878">ICE CREAM &amp; SODAS</text>
+          <!-- canopy -->
+          <path d="M162 200h876l-26 44H188z" fill="#8E2A2C"/>
+          <path d="M162 200h876l-26 44H188z" fill="none" stroke="#C89B3C" stroke-width="2"/>
+          <path d="M188 244h824" fill="none" stroke="#F7E3AE" stroke-width="7" stroke-dasharray="0 26" stroke-linecap="round" filter="url(#softglow)"/>
+          <rect x="162" y="192" width="876" height="10" fill="url(#brass)"/>
+          <!-- blade sign -->
+          <g>
+            <rect x="82" y="228" width="70" height="180" rx="4" fill="#5E0A0D" stroke="#C89B3C" stroke-width="2"/>
+            <g filter="url(#halo)"><use href="#horse" x="90" y="234" width="54" height="40" style="color:#F0D89A"/></g>
+            <text x="117" y="300" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="15" fill="#F3DFA8">ICE</text>
+            <text x="117" y="326" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="15" fill="#F3DFA8">CREAM</text>
+            <path d="M96 348h42" stroke="#C89B3C" stroke-width="1.5"/>
+            <text x="117" y="372" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="13" letter-spacing="2" fill="#E7C878">EST.</text>
+            <path d="M152 250h10M152 386h10" stroke="#8E6A22" stroke-width="6"/>
+            <path d="M96 400h42" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 16" stroke-linecap="round"/>
+          </g>
+          <!-- display niches -->
+          <g>
+            <path d="M204 660V400a108 108 0 0 1 216 0v260z" fill="url(#glass)" stroke="#C89B3C" stroke-width="3"/>
+            <path d="M780 660V400a108 108 0 0 1 216 0v260z" fill="url(#glass)" stroke="#C89B3C" stroke-width="3"/>
+            <g stroke="url(#brass)" stroke-width="4"><path d="M226 470h172M226 552h172M802 470h172M802 552h172"/></g>
+            <g fill="#EDE0CB"><rect x="248" y="436" width="20" height="34" rx="3"/><rect x="274" y="436" width="20" height="34" rx="3" fill="#E8A9A0"/><rect x="300" y="436" width="20" height="34" rx="3" fill="#93B08A"/><rect x="326" y="436" width="20" height="34" rx="3" fill="#E8B44A"/></g>
+            <g fill="#E0C79B"><path d="M250 552l12-38 12 38zM278 552l12-38 12 38zM306 552l12-38 12 38zM334 552l12-38 12 38z"/></g>
+            <g fill="#EDE0CB"><rect x="824" y="436" width="20" height="34" rx="3" fill="#6B4423"/><rect x="850" y="436" width="20" height="34" rx="3"/><rect x="876" y="436" width="20" height="34" rx="3" fill="#7E6B9E"/><rect x="902" y="436" width="20" height="34" rx="3" fill="#E8A9A0"/></g>
+            <g><circle cx="850" cy="524" r="22" fill="#E8A9A0"/><circle cx="838" cy="512" r="15" fill="#F2C0B8"/><path d="M878 552l-14-40h34l-12 40z" fill="#E0C79B"/></g>
+            <rect x="204" y="646" width="216" height="14" fill="url(#brass)"/><rect x="780" y="646" width="216" height="14" fill="url(#brass)"/>
+            <rect x="204" y="660" width="216" height="80" fill="#4A0A0C"/><rect x="780" y="660" width="216" height="80" fill="#4A0A0C"/>
+          </g>
+          <!-- arched double door -->
+          <path d="M450 740V440a150 150 0 0 1 300 0v300z" fill="#6E1214" stroke="#C89B3C" stroke-width="3"/>
+          <path d="M462 740V442a138 138 0 0 1 276 0v298" fill="none" stroke="#C89B3C" stroke-width="1.5"/>
+          <path d="M600 290v450" stroke="#3A1A1C" stroke-width="3"/>
+          <!-- gold scroll motif on doors -->
+          <g fill="none" stroke="#C89B3C" stroke-width="3" opacity=".95">
+            <path d="M600 366c-46 0-76 34-76 74s26 62 58 62 46-22 46-44-16-36-34-36-28 12-28 26"/>
+            <path d="M600 366c46 0 76 34 76 74s-26 62-58 62-46-22-46-44 16-36 34-36 28 12 28 26"/>
+          </g>
+          <!-- glazed vision panel with playbill -->
+          <rect x="516" y="500" width="168" height="130" rx="3" fill="url(#glass)" stroke="#C89B3C" stroke-width="2"/>
+          <rect x="534" y="516" width="132" height="98" fill="#F2E7D2" opacity=".92"/>
+          <text x="600" y="538" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="11" letter-spacing="3" fill="#7B1113">NOW SHOWING</text>
+          <g stroke="#7B1113" stroke-opacity=".5"><path d="M546 550h108M546 564h108M546 578h108M546 592h84"/></g>
+          <!-- bulbs on door arch -->
+          <path d="M450 740V440a150 150 0 0 1 300 0v300" fill="none" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 25" stroke-linecap="round" filter="url(#softglow)"/>
+          <!-- door number -->
+          <text x="600" y="330" text-anchor="middle" font-family="Bodoni Moda, serif" font-style="italic" font-size="22" fill="#E7C878">16</text>
+          <!-- street furniture -->
+          <g>
+            <path d="M182 740l30-64h48l-6 64z" fill="#2A0A0C" opacity=".8"/><rect x="192" y="670" width="52" height="10" fill="#EDE0CB"/>
+            <path d="M1000 740l-30-64h-48l6 64z" fill="#2A0A0C" opacity=".8"/><rect x="962" y="670" width="52" height="10" fill="#EDE0CB"/>
+            <g><ellipse cx="1064" cy="736" rx="34" ry="10" fill="#3A4A6B"/><path d="M1034 736v-46h60v46z" fill="#3E5478"/><path d="M1040 690q24-40 48 0z" fill="#4B6B4B"/><circle cx="1052" cy="666" r="9" fill="#93B08A"/><circle cx="1074" cy="660" r="11" fill="#7C9A73"/></g>
+            <g><ellipse cx="136" cy="736" rx="34" ry="10" fill="#3A4A6B"/><path d="M106 736v-46h60v46z" fill="#3E5478"/><path d="M112 690q24-40 48 0z" fill="#4B6B4B"/><circle cx="124" cy="666" r="9" fill="#93B08A"/><circle cx="146" cy="660" r="11" fill="#7C9A73"/></g>
+          </g>
+          <!-- scale figures -->
+          <use href="#figure" x="700" y="596" width="48" height="144" style="color:#2A0A0C" opacity=".55"/>
+          <use href="#figure2" x="742" y="606" width="42" height="134" style="color:#2A0A0C" opacity=".4"/>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="150" y1="768" x2="1050" y2="768"/><line stroke="#7A5C4C" stroke-width="1" x1="150" y1="760" x2="150" y2="776"/><line stroke="#7A5C4C" stroke-width="1" x1="1050" y1="760" x2="1050" y2="776"/>
+            <text x="600" y="792" text-anchor="middle">5400 SHOPFRONT WIDTH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="450" y1="756" x2="750" y2="756"/><line stroke="#7A5C4C" stroke-width="1" x1="450" y1="748" x2="450" y2="764"/><line stroke="#7A5C4C" stroke-width="1" x1="750" y1="748" x2="750" y2="764"/>
+            <text x="600" y="722" text-anchor="middle" fill="#F3DFA8">1800 DOOR</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1086" y1="40" x2="1086" y2="740"/><line stroke="#7A5C4C" stroke-width="1" x1="1078" y1="40" x2="1094" y2="40"/><line stroke="#7A5C4C" stroke-width="1" x1="1078" y1="740" x2="1094" y2="740"/>
+            <text x="1102" y="380">4200</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1122" y1="58" x2="1122" y2="176"/><line stroke="#7A5C4C" stroke-width="1" x1="1114" y1="58" x2="1130" y2="58"/><line stroke="#7A5C4C" stroke-width="1" x1="1114" y1="176" x2="1130" y2="176"/>
+            <text x="1064" y="30">710 FASCIA</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M348 100h-262" fill="none" stroke-dasharray="3 3"/><text x="16" y="96">1200 HALO HORSE</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M180 222h-96" fill="none"/><text x="16" y="218">CANOPY, 700 PROJECTION</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M82 318h-42" fill="none"/><text x="16" y="342">BLADE SIGN</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M204 480h-90" fill="none"/><text x="16" y="476">DISPLAY NICHE, BACKLIT</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:60 &middot; all dimensions in mm &middot; figures at 1700 mm</span><span>II-A &middot; The Playhouse</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Area</dt><dd><b>650 – 800 sq ft</b> carpet; 5400 mm frontage minimum for the lock-up to sit correctly.</dd>
+            <dt>Facade</dt><dd>MS frame + 18 mm exterior-grade MDF, PU gloss RAL 3005, brass cornice at 2 mm folded SS. Doors in solid hardwood with 3 mm brass scroll inlay.</dd>
+            <dt>Signage</dt><dd>1200 mm halo horse + 260 mm cap-height THEATER. Blade sign 420 × 1080 mm double-sided, projecting 700 mm — check municipal projection limits before fabrication.</dd>
+            <dt>Cold</dt><dd>12-pan ventilated display + batch freezer + blast chiller + 2 × 400 L reach-ins.</dd>
+            <dt>Power</dt><dd><b>22 – 28 kW</b> connected, three-phase. Batch freezer alone is 5.5 kW with a 3× starting surge.</dd>
+            <dt>Back of house</dt><dd>Minimum 180 sq ft for production, wash-up, dry store and a staff WC. Do not let the landlord's plan squeeze this below 25% of carpet area.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>The doors are the campaign.</b> The brass scroll on oxblood is already recognised at your existing store — carrying it over means the ice cream launches with borrowed equity, not from zero.</li>
+            <li><b>Open the doors, always.</b> The reference photograph works because the doors are folded flat against the facade. Spec them at 180° swing with floor catches, and make "doors open" a standard operating instruction.</li>
+            <li><b>Bulbs on a chase driver, dimmed to 40% by day.</b> Full chase after dark only — otherwise it reads as a fairground rather than a playhouse.</li>
+            <li><b>The niches earn their cost only if they change.</b> Budget a monthly visual-merchandising swap or replace them with fixed backlit graphics.</li>
+            <li>Two scale figures on this drawing are at 1700 mm — use them when the vendor argues the door head is too high. It is not.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Carpet area</span><span class="v">650–800 sq ft</span></div>
+        <div class="stat"><span class="k">Fit-out capex</span><span class="v">₹28 – 45 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹18 – 26 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">3 – 4</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">10 – 14 weeks</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- II-B ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET II-B</span><h3>The Matinee</h3></div>
+        <p class="oneline">A 3&nbsp;m walk-up hatch with no seats and no waiter. The highest-margin box on this entire pack.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 774" role="img" aria-label="Front elevation of a compact 3000 mm walk-up ice cream window with standing ledges">
+          <rect width="1200" height="760" fill="#F2E7D2"/><rect width="1200" height="760" fill="url(#grid100)"/>
+          <rect x="0" y="710" width="1200" height="50" fill="#D6C2A4"/>
+          <g stroke="#7A5C4C" stroke-opacity=".3"><path d="M0 732h1200M200 710v50M480 710v50M760 710v50M1040 710v50"/></g>
+          <line x1="0" y1="710" x2="1200" y2="710" stroke="#3B2016" stroke-width="1.6"/>
+          <ellipse cx="600" cy="420" rx="400" ry="330" fill="url(#warmpool)"/>
+          <!-- neighbouring shopfronts, greyed -->
+          <rect x="120" y="120" width="195" height="590" fill="#E0D0B4"/><rect x="885" y="120" width="195" height="590" fill="#E0D0B4"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#A08B70">
+            <text x="218" y="420" text-anchor="middle">ADJACENT</text><text x="218" y="436" text-anchor="middle">TENANCY</text>
+            <text x="982" y="420" text-anchor="middle">ADJACENT</text><text x="982" y="436" text-anchor="middle">TENANCY</text>
+          </g>
+          <!-- facade -->
+          <rect x="315" y="26" width="570" height="684" fill="url(#lacquerH)"/>
+          <rect x="315" y="26" width="570" height="684" fill="none" stroke="#8E6A22" stroke-width="2"/>
+          <rect x="307" y="26" width="586" height="14" fill="url(#brass)"/>
+          <!-- fascia -->
+          <rect x="315" y="40" width="570" height="106" fill="#5E0A0D"/>
+          <g filter="url(#halo)"><use href="#horse" x="352" y="38" width="96" height="72" style="color:#F0D89A"/></g>
+          <text x="466" y="106" font-family="Alfa Slab One, serif" font-size="40" letter-spacing="2" fill="#F3DFA8" filter="url(#softglow)">THEATER</text>
+          <text x="600" y="134" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="12" letter-spacing="9" fill="#E7C878">SCOOPS &amp; CONES TO GO</text>
+          <!-- shutter box -->
+          <rect x="329" y="152" width="542" height="26" rx="3" fill="#4A0A0C" stroke="#8E6A22" stroke-width="1.5"/>
+          <text x="600" y="170" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2" fill="#C89B3C">CONCEALED SHUTTER BOX</text>
+          <!-- backlit menu panels -->
+          <rect x="333" y="196" width="86" height="280" rx="2" fill="#F2E7D2" opacity=".93"/>
+          <text x="376" y="220" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="10" letter-spacing="2" fill="#7B1113">THE BILL</text>
+          <g stroke="#7B1113" stroke-opacity=".45"><path d="M343 234h66M343 250h66M343 266h66M343 282h66M343 298h66M343 314h66M343 330h66M343 346h50"/></g>
+          <rect x="781" y="196" width="86" height="280" rx="2" fill="#F2E7D2" opacity=".93"/>
+          <text x="824" y="220" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="10" letter-spacing="2" fill="#7B1113">SUNDAES</text>
+          <g stroke="#7B1113" stroke-opacity=".45"><path d="M791 234h66M791 250h66M791 266h66M791 282h66M791 298h66M791 314h66"/></g>
+          <!-- hatch opening -->
+          <path d="M429 510V300a171 171 0 0 1 342 0v210z" fill="url(#glass)"/>
+          <path d="M429 510V300a171 171 0 0 1 342 0v210" fill="none" stroke="#C89B3C" stroke-width="4"/>
+          <path d="M429 510V300a171 171 0 0 1 342 0v210" fill="none" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 24" stroke-linecap="round" filter="url(#softglow)"/>
+          <!-- interior seen through hatch -->
+          <rect x="441" y="330" width="318" height="180" fill="#3A1A1C"/>
+          <rect x="441" y="330" width="318" height="180" fill="#FF5A2B" opacity=".14"/>
+          <g><rect x="456" y="404" width="290" height="10" fill="url(#brass)"/>
+             <g fill="#E0C79B"><path d="M470 404l10-30 10 30zM492 404l10-30 10 30zM514 404l10-30 10 30z"/></g>
+             <g fill="#EDE0CB"><rect x="560" y="374" width="18" height="30" rx="3"/><rect x="582" y="374" width="18" height="30" rx="3" fill="#E8A9A0"/><rect x="604" y="374" width="18" height="30" rx="3" fill="#93B08A"/><rect x="626" y="374" width="18" height="30" rx="3" fill="#E8B44A"/></g>
+          </g>
+          <g><rect x="456" y="440" width="290" height="70" fill="#20090B"/>
+             <g><rect x="466" y="462" width="42" height="34" rx="5" fill="#E8A9A0"/><rect x="514" y="462" width="42" height="34" rx="5" fill="#93B08A"/><rect x="562" y="462" width="42" height="34" rx="5" fill="#F0E2C6"/><rect x="610" y="462" width="42" height="34" rx="5" fill="#6B4423"/><rect x="658" y="462" width="42" height="34" rx="5" fill="#E8B44A"/></g>
+          </g>
+          <!-- staff silhouette -->
+          <use href="#figure2" x="690" y="332" width="46" height="138" style="color:#F3DFA8" opacity=".38"/>
+          <!-- transaction ledge -->
+          <rect x="411" y="504" width="378" height="16" rx="3" fill="url(#terrazzo)"/>
+          <!-- standing ledges -->
+          <rect x="329" y="504" width="82" height="14" rx="3" fill="url(#terrazzo)"/>
+          <rect x="789" y="504" width="82" height="14" rx="3" fill="url(#terrazzo)"/>
+          <g stroke="url(#brass)" stroke-width="5"><path d="M344 518l14 36M396 518l-14 36M804 518l14 36M856 518l-14 36"/></g>
+          <!-- lower facade -->
+          <rect x="315" y="520" width="570" height="190" fill="#6E1214"/>
+          <g stroke="#C89B3C" stroke-width="1.6" opacity=".8"><path d="M315 556h570M315 680h570"/></g>
+          <g filter="url(#softglow)"><use href="#horse" x="562" y="592" width="76" height="58" style="color:#C89B3C"/></g>
+          <!-- guest -->
+          <use href="#figure" x="452" y="536" width="52" height="174" style="color:#2A0A0C" opacity=".5"/>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="315" y1="742" x2="885" y2="742"/><line stroke="#7A5C4C" stroke-width="1" x1="315" y1="734" x2="315" y2="750"/><line stroke="#7A5C4C" stroke-width="1" x1="885" y1="734" x2="885" y2="750"/>
+            <text x="600" y="758" text-anchor="middle">3000 FRONTAGE</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="429" y1="726" x2="771" y2="726"/><line stroke="#7A5C4C" stroke-width="1" x1="429" y1="718" x2="429" y2="734"/><line stroke="#7A5C4C" stroke-width="1" x1="771" y1="718" x2="771" y2="734"/>
+            <text x="600" y="700" text-anchor="middle" fill="#F3DFA8">1800 HATCH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="918" y1="504" x2="918" y2="710"/><line stroke="#7A5C4C" stroke-width="1" x1="910" y1="504" x2="926" y2="504"/><line stroke="#7A5C4C" stroke-width="1" x1="910" y1="710" x2="926" y2="710"/>
+            <text x="934" y="612">1080 SILL</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1010" y1="26" x2="1010" y2="710"/><line stroke="#7A5C4C" stroke-width="1" x1="1002" y1="26" x2="1018" y2="26"/><line stroke="#7A5C4C" stroke-width="1" x1="1002" y1="710" x2="1018" y2="710"/>
+            <text x="1026" y="380">3600</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M333 300h-116" fill="none"/><text x="16" y="296">BACKLIT PLAYBILL PANEL</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M329 512h-112" fill="none"/><text x="16" y="508">300 DEEP STANDING LEDGE</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M356 74h-140" fill="none" stroke-dasharray="3 3"/><text x="16" y="70">600 HALO HORSE</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:53 &middot; all dimensions in mm &middot; figures at 1700 mm</span><span>II-B &middot; The Matinee</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Area</dt><dd><b>240 – 320 sq ft</b>. Frontage 3000 mm; depth as little as 4200 mm works.</dd>
+            <dt>Hatch</dt><dd>1800 × 1500 mm opening, sill at <b>1080 mm</b>, brass-clad reveal, concealed roller shutter in a 250 mm box above.</dd>
+            <dt>Ledges</dt><dd>300 mm deep terrazzo standing ledges each side on brass brackets — no seating, deliberately.</dd>
+            <dt>Cold</dt><dd>8-pan display + one 400 L reach-in. No batch freezer: this format is supplied by the flagship or the dark kitchen.</dd>
+            <dt>Power</dt><dd><b>9 – 12 kW</b>, single or three-phase depending on the display unit selected.</dd>
+            <dt>Compliance</dt><dd>Hatch opens directly to the footpath — confirm the local encroachment rule for the shutter, ledges and any queue barrier before you sign.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>Best rent-to-revenue ratio in the pack.</b> No seating means no dwell, no service staff and no washroom obligation — the entire footprint sells.</li>
+            <li><b>It is the format to multiply.</b> Once the Playhouse establishes the brand in a city, four Matinees can follow at the cost of a second Playhouse.</li>
+            <li><b>Queue design is the whole job.</b> One window means one line. Mark the queue on the footpath with brass floor studs and keep the ledges for eating, not ordering.</li>
+            <li><b>Supply chain is a precondition.</b> Without a Playhouse kitchen or dark kitchen within 45 minutes, this format has nowhere to get product.</li>
+            <li>Shutter down at night still shows the halo horse on the lower facade — the site never goes fully dark.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Carpet area</span><span class="v">240–320 sq ft</span></div>
+        <div class="stat"><span class="k">Fit-out capex</span><span class="v">₹14 – 20 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹8 – 12 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">2</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">6 – 8 weeks</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- II-C ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET II-C</span><h3>The Grand Foyer</h3></div>
+        <p class="oneline">7.2&nbsp;m flagship with a glazed gelato lab, 24 covers and a marquee canopy. One per city, and it feeds the others.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 814" role="img" aria-label="Front elevation of a 7200 mm flagship ice cream parlour with marquee canopy, dining window and glazed gelato lab">
+          <rect width="1200" height="800" fill="#F2E7D2"/><rect width="1200" height="800" fill="url(#grid100)"/>
+          <rect x="0" y="750" width="1200" height="50" fill="#D6C2A4"/>
+          <line x1="0" y1="750" x2="1200" y2="750" stroke="#3B2016" stroke-width="1.6"/>
+          <ellipse cx="600" cy="470" rx="580" ry="390" fill="url(#warmpool)"/>
+          <rect x="96" y="120" width="1008" height="630" fill="url(#lacquerH)"/>
+          <rect x="88" y="120" width="1024" height="16" fill="url(#brass)"/>
+          <!-- marquee canopy -->
+          <path d="M112 246h976l-30 62H142z" fill="#8E2A2C" stroke="#C89B3C" stroke-width="2"/>
+          <g filter="url(#softglow)" stroke="#F7E3AE" stroke-linecap="round">
+            <path d="M148 276h904" stroke-width="6" stroke-dasharray="0 22"/>
+            <path d="M142 296h916" stroke-width="6" stroke-dasharray="0 22"/>
+            <path d="M118 256h964" stroke-width="6" stroke-dasharray="0 22"/>
+          </g>
+          <rect x="112" y="236" width="976" height="12" fill="url(#brass)"/>
+          <!-- upper fascia -->
+          <rect x="96" y="136" width="1008" height="100" fill="#5E0A0D"/>
+          <g filter="url(#halo)"><use href="#horse" x="286" y="132" width="130" height="98" style="color:#F0D89A"/></g>
+          <text x="440" y="214" font-family="Alfa Slab One, serif" font-size="58" letter-spacing="3" fill="#F3DFA8" filter="url(#softglow)">THEATER</text>
+          <!-- vertical marquee blade -->
+          <g>
+            <rect x="24" y="150" width="66" height="380" rx="4" fill="#5E0A0D" stroke="#C89B3C" stroke-width="2"/>
+            <path d="M34 164h46M34 516h46" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 16" stroke-linecap="round"/>
+            <path d="M30 178v324" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 20" stroke-linecap="round"/>
+            <path d="M84 178v324" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 20" stroke-linecap="round"/>
+            <g font-family="Alfa Slab One, serif" font-size="24" fill="#F3DFA8" text-anchor="middle" filter="url(#softglow)">
+              <text x="57" y="212">I</text><text x="57" y="242">C</text><text x="57" y="272">E</text>
+              <text x="57" y="322">C</text><text x="57" y="352">R</text><text x="57" y="382">E</text><text x="57" y="412">A</text><text x="57" y="442">M</text>
+            </g>
+          </g>
+          <!-- NOW SHOWING lightbox -->
+          <rect x="470" y="316" width="260" height="52" rx="3" fill="#F2E7D2" stroke="#C89B3C" stroke-width="2"/>
+          <text x="600" y="349" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="19" letter-spacing="6" fill="#7B1113">NOW SHOWING</text>
+          <!-- dining window (left) -->
+          <path d="M130 700V430a94 94 0 0 1 188 0v270z" fill="url(#glass)" stroke="#C89B3C" stroke-width="3"/>
+          <g opacity=".55">
+            <ellipse cx="176" cy="600" rx="38" ry="8" fill="#C89B3C"/><rect x="172" y="600" width="8" height="60" fill="#C89B3C"/>
+            <ellipse cx="272" cy="600" rx="38" ry="8" fill="#C89B3C"/><rect x="268" y="600" width="8" height="60" fill="#C89B3C"/>
+          </g>
+          <use href="#figure" x="150" y="514" width="44" height="132" style="color:#F3DFA8" opacity=".32"/>
+          <use href="#figure2" x="252" y="518" width="42" height="128" style="color:#F3DFA8" opacity=".28"/>
+          <g stroke="#C89B3C" stroke-width="1.5" opacity=".6"><path d="M130 470h188"/></g>
+          <text x="224" y="726" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="13" letter-spacing="5" fill="#E7C878">THE STALLS &middot; 24 COVERS</text>
+          <!-- gelato lab (right) -->
+          <path d="M882 700V430a94 94 0 0 1 188 0v270z" fill="url(#glass)" stroke="#C89B3C" stroke-width="3"/>
+          <rect x="898" y="560" width="156" height="76" rx="4" fill="#C9C2B4"/>
+          <rect x="898" y="560" width="156" height="76" rx="4" fill="none" stroke="#8E6A22" stroke-width="1.5"/>
+          <circle cx="928" cy="598" r="16" fill="#8E6A22"/><rect x="960" y="586" width="80" height="24" rx="3" fill="#8E6A22" opacity=".55"/>
+          <use href="#figure2" x="1000" y="484" width="44" height="132" style="color:#F3DFA8" opacity=".34"/>
+          <rect x="898" y="470" width="156" height="8" fill="url(#brass)"/>
+          <g fill="#EDE0CB" opacity=".85"><rect x="912" y="444" width="18" height="26" rx="3"/><rect x="936" y="444" width="18" height="26" rx="3"/><rect x="960" y="444" width="18" height="26" rx="3"/><rect x="984" y="444" width="18" height="26" rx="3"/></g>
+          <text x="976" y="726" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="13" letter-spacing="5" fill="#E7C878">THE REHEARSAL ROOM</text>
+          <!-- central entrance -->
+          <path d="M424 750V450a176 176 0 0 1 352 0v300z" fill="#6E1214" stroke="#C89B3C" stroke-width="3"/>
+          <path d="M424 750V450a176 176 0 0 1 352 0v300" fill="none" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 25" stroke-linecap="round" filter="url(#softglow)"/>
+          <path d="M600 288v462" stroke="#3A1A1C" stroke-width="3"/>
+          <g fill="none" stroke="#C89B3C" stroke-width="3" opacity=".9">
+            <path d="M600 400c-44 0-72 32-72 70s24 58 54 58 44-20 44-42-14-34-32-34-26 12-26 24"/>
+            <path d="M600 400c44 0 72 32 72 70s-24 58-54 58-44-20-44-42 14-34 32-34 26 12 26 24"/>
+          </g>
+          <!-- box office POS island glimpsed -->
+          <rect x="466" y="620" width="268" height="130" fill="#3A1A1C" opacity=".75"/>
+          <rect x="500" y="640" width="200" height="110" rx="4" fill="url(#lacquer)" stroke="#C89B3C" stroke-width="2"/>
+          <rect x="492" y="632" width="216" height="12" rx="3" fill="url(#terrazzo)"/>
+          <text x="600" y="700" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="12" letter-spacing="4" fill="#E7C878">BOX OFFICE</text>
+          <!-- guests at door -->
+          <use href="#figure" x="790" y="606" width="48" height="144" style="color:#2A0A0C" opacity=".5"/>
+          <use href="#figure2" x="836" y="616" width="42" height="134" style="color:#2A0A0C" opacity=".36"/>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="96" y1="774" x2="1104" y2="774"/><line stroke="#7A5C4C" stroke-width="1" x1="96" y1="766" x2="96" y2="782"/><line stroke="#7A5C4C" stroke-width="1" x1="1104" y1="766" x2="1104" y2="782"/>
+            <text x="600" y="794" text-anchor="middle">7200 SHOPFRONT WIDTH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="424" y1="762" x2="776" y2="762"/><line stroke="#7A5C4C" stroke-width="1" x1="424" y1="754" x2="424" y2="770"/><line stroke="#7A5C4C" stroke-width="1" x1="776" y1="754" x2="776" y2="770"/>
+            <text x="600" y="744" text-anchor="middle" fill="#F3DFA8">2500 ENTRANCE</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1136" y1="120" x2="1136" y2="750"/><line stroke="#7A5C4C" stroke-width="1" x1="1128" y1="120" x2="1144" y2="120"/><line stroke="#7A5C4C" stroke-width="1" x1="1128" y1="750" x2="1144" y2="750"/>
+            <text x="1090" y="112">4500</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:72 &middot; all dimensions in mm &middot; figures at 1700 mm</span><span>II-C &middot; The Grand Foyer</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Area</dt><dd><b>1100 – 1500 sq ft</b>, of which the Rehearsal Room production suite is 260 – 340 sq ft.</dd>
+            <dt>Marquee</dt><dd>900 mm projection, three bulb rows on independent chase channels, brass-edged. Structural: hung from the slab, not the facade board.</dd>
+            <dt>Gelato lab</dt><dd>Fully glazed to the street. Batch freezer, pasteuriser, blast chiller and ageing vats, all on view. Acoustic laminated glass at 10.76 mm.</dd>
+            <dt>Seating</dt><dd>24 covers: 6 × two-tops, 3 × four-tops on brass pedestal bases, banquette to the party wall.</dd>
+            <dt>Power</dt><dd><b>45 – 60 kW</b> three-phase. Pasteuriser and batch freezer must be on separate circuits with soft-start.</dd>
+            <dt>Ventilation</dt><dd>Dedicated exhaust for the pasteuriser, plus a fresh-air makeup unit. This is the item landlords most often refuse — get it in the LOI, not the fit-out drawing.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>It is a factory that sells tickets to itself.</b> The Rehearsal Room supplies every Matinee, pop-up, cart and truck in the city while doubling as the best window display you will ever build.</li>
+            <li><b>The marquee is the real estate decision.</b> Only take a site where you can legally project 900 mm and light it. Without the marquee this is just an expensive parlour.</li>
+            <li><b>Build this second, not first.</b> Open a Playhouse, learn the operation, then commit flagship capital with real numbers behind it.</li>
+            <li><b>Name the rooms and use the names.</b> "The Stalls", "The Rehearsal Room", "The Box Office" — on signage, on the menu, in the staff handbook. It is free theatre.</li>
+            <li>Budget a lighting designer, not just a lighting supplier. Three chase channels and a dimmed daytime state need programming.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Carpet area</span><span class="v">1100–1500 sq ft</span></div>
+        <div class="stat"><span class="k">Fit-out capex</span><span class="v">₹55 – 85 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹35 – 55 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">5 – 7</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">16 – 20 weeks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="rule">
+
+<!-- ============ ACT III ============ -->
+<section id="act3">
+  <div class="wrap">
+    <div class="act">
+      <div class="roman">III</div>
+      <div>
+        <p class="sec-kicker">Format 03 &middot; Mall &amp; complex pop-up</p>
+        <h2>The Ticket Window</h2>
+        <p class="why">Malls sell you a licence, not a lease — which means short commitments, fast exits and a genuine chance to trade in six locations before committing to one. The ticket-booth idea is the strongest concept in this pack: it turns the awkwardness of a kiosk queue into the recognisable ritual of buying a ticket.</p>
+        <div class="tags"><span class="tag">3–11 month licences</span><span class="tag">Guaranteed footfall</span><span class="tag">Relocatable</span><span class="tag">Strict mall spec</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- III-A ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET III-A</span><h3>The Box Office</h3></div>
+        <p class="oneline">A 3&nbsp;m canted island booth with three ticket windows and a lit crown. Serves an atrium from every direction.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 820" role="img" aria-label="Front elevation of a 3000 mm octagonal ice cream ticket booth kiosk with a lit crown and three service windows">
+          <rect width="1200" height="800" fill="#F2E7D2"/><rect width="1200" height="800" fill="url(#grid100)"/>
+          <rect x="0" y="730" width="1200" height="70" fill="#E4D5B8"/>
+          <g stroke="#7A5C4C" stroke-opacity=".22"><path d="M0 752h1200M0 776h1200M180 730v70M420 730v70M660 730v70M900 730v70M1140 730v70"/></g>
+          <line x1="0" y1="730" x2="1200" y2="730" stroke="#3B2016" stroke-width="1.6"/>
+          <ellipse cx="600" cy="430" rx="470" ry="380" fill="url(#warmpool)"/>
+
+          <!-- crown / pediment -->
+          <path d="M292 236h616v-24a308 76 0 0 0-616 0z" fill="#5E0A0D"/>
+          <path d="M292 212a308 76 0 0 1 616 0" fill="#5E0A0D"/>
+          <path d="M292 212a308 76 0 0 1 616 0" fill="none" stroke="#C89B3C" stroke-width="3"/>
+          <path d="M292 236h616" stroke="#C89B3C" stroke-width="3"/>
+          <path d="M306 208a294 68 0 0 1 588 0" fill="none" stroke="#F7E3AE" stroke-width="8" stroke-dasharray="0 32" stroke-linecap="round" filter="url(#softglow)"/>
+          <g filter="url(#halo)"><use href="#horse" x="540" y="112" width="120" height="90" style="color:#F0D89A"/></g>
+          <text x="600" y="228" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="26" letter-spacing="3" fill="#F3DFA8" filter="url(#softglow)">THEATER</text>
+
+          <!-- header board -->
+          <rect x="315" y="236" width="570" height="95" fill="#6E1214" stroke="#C89B3C" stroke-width="2"/>
+          <rect x="345" y="252" width="510" height="63" rx="3" fill="#F2E7D2"/>
+          <text x="600" y="284" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="30" letter-spacing="2" fill="#7B1113">BOX OFFICE</text>
+          <text x="600" y="306" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="12" letter-spacing="7" fill="#7B1113">SCOOPS &middot; CONES &middot; SUNDAES</text>
+
+          <!-- body: three faces -->
+          <rect x="486" y="331" width="228" height="228" fill="url(#lacquer)"/>
+          <path d="M315 331h171v228H315z" fill="#5E0A0D"/>
+          <path d="M714 331h171v228H714z" fill="#5E0A0D"/>
+          <!-- barley-twist columns -->
+          <g>
+            <rect x="478" y="331" width="16" height="228" fill="url(#brass)"/><rect x="706" y="331" width="16" height="228" fill="url(#brass)"/>
+            <rect x="309" y="331" width="14" height="228" fill="url(#brass)"/><rect x="877" y="331" width="14" height="228" fill="url(#brass)"/>
+            <g stroke="#8E6A22" stroke-width="1.4" opacity=".8">
+              <path d="M478 345l16 12M478 369l16 12M478 393l16 12M478 417l16 12M478 441l16 12M478 465l16 12M478 489l16 12M478 513l16 12M478 537l16 12"/>
+              <path d="M706 345l16 12M706 369l16 12M706 393l16 12M706 417l16 12M706 441l16 12M706 465l16 12M706 489l16 12M706 513l16 12M706 537l16 12"/>
+            </g>
+          </g>
+          <!-- service windows: interior glow -->
+          <g>
+            <path d="M504 540V420a92 92 0 0 1 184 0v120z" fill="#3A1A1C"/>
+            <path d="M504 540V420a92 92 0 0 1 184 0v120z" fill="#FF5A2B" opacity=".2"/>
+            <path d="M504 540V420a92 92 0 0 1 184 0v120" fill="none" stroke="#C89B3C" stroke-width="4"/>
+            <path d="M338 540V430a62 62 0 0 1 124 0v110z" fill="#2E1417"/>
+            <path d="M338 540V430a62 62 0 0 1 124 0v110" fill="none" stroke="#C89B3C" stroke-width="3"/>
+            <path d="M738 540V430a62 62 0 0 1 124 0v110z" fill="#2E1417"/>
+            <path d="M738 540V430a62 62 0 0 1 124 0v110" fill="none" stroke="#C89B3C" stroke-width="3"/>
+          </g>
+          <!-- brass grille over side windows -->
+          <g stroke="#C89B3C" stroke-width="1.6" opacity=".85">
+            <path d="M352 444v96M376 434v106M400 430v110M424 434v106M448 444v96"/>
+            <path d="M752 444v96M776 434v106M800 430v110M824 434v106M848 444v96"/>
+            <path d="M338 470h124M338 500h124M738 470h124M738 500h124"/>
+          </g>
+          <!-- pans + staff in main window -->
+          <g><rect x="516" y="486" width="160" height="54" fill="#20090B"/>
+             <rect x="524" y="498" width="34" height="30" rx="4" fill="#E8A9A0"/><rect x="564" y="498" width="34" height="30" rx="4" fill="#93B08A"/>
+             <rect x="604" y="498" width="34" height="30" rx="4" fill="#F0E2C6"/><rect x="644" y="498" width="26" height="30" rx="4" fill="#6B4423"/></g>
+          <use href="#figure2" x="512" y="392" width="46" height="138" style="color:#F3DFA8" opacity=".35"/>
+          <g fill="#E0C79B" opacity=".9"><path d="M660 470l9-28 9 28zM680 470l9-28 9 28z"/></g>
+          <path d="M652 466h44" stroke="#C89B3C" stroke-width="3"/>
+          <!-- bulb line over main window -->
+          <path d="M504 540V420a92 92 0 0 1 184 0v120" fill="none" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 24" stroke-linecap="round" filter="url(#softglow)"/>
+          <!-- transaction ledge -->
+          <rect x="300" y="540" width="600" height="19" rx="3" fill="url(#terrazzo)"/>
+          <!-- plinth with roundels -->
+          <rect x="315" y="559" width="570" height="171" fill="url(#lacquer)"/>
+          <g stroke="#C89B3C" stroke-width="2" fill="none">
+            <rect x="336" y="578" width="126" height="132" rx="3"/><rect x="498" y="578" width="204" height="132" rx="3"/><rect x="738" y="578" width="126" height="132" rx="3"/>
+          </g>
+          <g><circle cx="399" cy="644" r="26" fill="none" stroke="#C89B3C" stroke-width="2.5"/>
+             <use href="#horse" x="380" y="628" width="40" height="30" style="color:#C89B3C"/>
+             <circle cx="600" cy="644" r="32" fill="none" stroke="#C89B3C" stroke-width="2.5"/>
+             <use href="#horse" x="576" y="626" width="48" height="36" style="color:#C89B3C"/>
+             <circle cx="801" cy="644" r="26" fill="none" stroke="#C89B3C" stroke-width="2.5"/>
+             <use href="#horse" x="782" y="628" width="40" height="30" style="color:#C89B3C"/></g>
+          <rect x="309" y="716" width="582" height="14" fill="url(#brass)"/>
+          <!-- queue stanchions -->
+          <g><rect x="196" y="628" width="8" height="102" fill="url(#brass)"/><circle cx="200" cy="622" r="9" fill="#C89B3C"/><ellipse cx="200" cy="730" rx="20" ry="6" fill="#8E6A22"/>
+             <rect x="996" y="628" width="8" height="102" fill="url(#brass)"/><circle cx="1000" cy="622" r="9" fill="#C89B3C"/><ellipse cx="1000" cy="730" rx="20" ry="6" fill="#8E6A22"/>
+             <path d="M204 636q46 30 92 0" fill="none" stroke="#8E2A2C" stroke-width="7" stroke-linecap="round"/>
+             <path d="M904 636q46 30 92 0" fill="none" stroke="#8E2A2C" stroke-width="7" stroke-linecap="round"/></g>
+          <!-- guests -->
+          <use href="#figure" x="240" y="586" width="48" height="144" style="color:#2A0A0C" opacity=".45"/>
+          <use href="#figure2" x="912" y="596" width="44" height="134" style="color:#2A0A0C" opacity=".35"/>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="315" y1="758" x2="885" y2="758"/><line stroke="#7A5C4C" stroke-width="1" x1="315" y1="750" x2="315" y2="766"/><line stroke="#7A5C4C" stroke-width="1" x1="885" y1="750" x2="885" y2="766"/>
+            <text x="600" y="776" text-anchor="middle">3000 KIOSK WIDTH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="292" y1="790" x2="908" y2="790"/><line stroke="#7A5C4C" stroke-width="1" x1="292" y1="782" x2="292" y2="798"/><line stroke="#7A5C4C" stroke-width="1" x1="908" y1="782" x2="908" y2="798"/>
+            <text x="600" y="806" text-anchor="middle" fill="#7A5C4C">3240 CROWN</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="946" y1="540" x2="946" y2="730"/><line stroke="#7A5C4C" stroke-width="1" x1="938" y1="540" x2="954" y2="540"/><line stroke="#7A5C4C" stroke-width="1" x1="938" y1="730" x2="954" y2="730"/>
+            <text x="958" y="702">1000</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1052" y1="112" x2="1052" y2="730"/><line stroke="#7A5C4C" stroke-width="1" x1="1044" y1="112" x2="1060" y2="112"/><line stroke="#7A5C4C" stroke-width="1" x1="1044" y1="730" x2="1060" y2="730"/>
+            <text x="1068" y="420">3250</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M338 460h-118" fill="none"/><text x="16" y="456">BRASS TICKET GRILLE</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M336 644h-116" fill="none"/><text x="16" y="640">ROUNDEL, ENGRAVED HORSE</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M544 156h-324" fill="none" stroke-dasharray="3 3"/><text x="16" y="152">600 HALO HORSE ON CROWN</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:53 &middot; all dimensions in mm &middot; figures at 1700 mm</span><span>III-A &middot; The Box Office</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Footprint</dt><dd><b>3000 × 3000 mm</b> canted octagon, 3250 mm to the top of the crown. Confirm the mall's height cap — many atria cap at 3000 mm.</dd>
+            <dt>Windows</dt><dd>Three: one 1200 mm primary and two 900 mm side windows, all with sills at <b>1000 mm</b> and brass ticket grilles.</dd>
+            <dt>Construction</dt><dd>Six bolted modules on a levelling base, each under 1200 mm wide so it passes a service lift. Assembles overnight in a 6-hour mall window.</dd>
+            <dt>Cold</dt><dd>Two 6-pan wells back-to-back, one undercounter reach-in, one water-cooled condenser if the mall bans heat rejection into the atrium.</dd>
+            <dt>Power</dt><dd><b>4.5 kW</b> from a single floor box. Bring your own 20 m armoured tail — mall floor boxes are never where the drawing says.</dd>
+            <dt>Water</dt><dd>Almost always none available. Spec 25 L fresh + 25 L waste tanks with a low-level alarm.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>Three windows triple your peak throughput</b> without tripling floor area — decisive on a Saturday evening in an atrium.</li>
+            <li><b>It survives the mall design review.</b> Malls reject "temporary-looking" kiosks. A panelled plinth, brass columns and a lit crown read as permanent joinery, which gets approvals through.</li>
+            <li><b>Build it to travel.</b> Six bolted modules, numbered and crated, means the same asset does Mall A for four months and Mall B for the next four. Design the crate at the same time as the kiosk.</li>
+            <li><b>Roundels are worth the money.</b> Engraved brass horse medallions at eye level are what people photograph while queuing.</li>
+            <li>Do not let the mall put you on a travelator run or beside a lift lobby. Insist on an atrium node with seating in sight.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Licensed area</span><span class="v">100 sq ft</span></div>
+        <div class="stat"><span class="k">Build capex</span><span class="v">₹9 – 14 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹6 – 9 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">2 – 3</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">5 – 6 weeks</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- III-B ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET III-B</span><h3>The Marquee Window</h3></div>
+        <p class="oneline">2.5&nbsp;m of inline frontage against a wall or pillar. Half the licence fee of an island, and it still reads as a booth.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 754" role="img" aria-label="Front elevation of a 2500 mm inline ice cream ticket window against a mall wall">
+          <rect width="1200" height="700" fill="#F2E7D2"/><rect width="1200" height="700" fill="url(#grid100)"/>
+          <rect x="0" y="670" width="1200" height="30" fill="#E4D5B8"/>
+          <line x1="0" y1="670" x2="1200" y2="670" stroke="#3B2016" stroke-width="1.6"/>
+          <rect x="90" y="30" width="1020" height="640" fill="#E0D0B4"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#A08B70" letter-spacing="2">
+            <text x="200" y="360">MALL WALL / PILLAR FACE</text><text x="900" y="360">MALL WALL</text>
+          </g>
+          <ellipse cx="600" cy="380" rx="380" ry="310" fill="url(#warmpool)"/>
+          <rect x="350" y="30" width="500" height="640" fill="url(#lacquerH)"/>
+          <rect x="342" y="30" width="516" height="14" fill="url(#brass)"/>
+          <!-- fascia -->
+          <rect x="350" y="44" width="500" height="96" fill="#5E0A0D"/>
+          <g filter="url(#halo)"><use href="#horse" x="378" y="42" width="88" height="66" style="color:#F0D89A"/></g>
+          <text x="478" y="104" font-family="Alfa Slab One, serif" font-size="34" letter-spacing="2" fill="#F3DFA8" filter="url(#softglow)">THEATER</text>
+          <text x="600" y="130" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="11" letter-spacing="8" fill="#E7C878">ICE CREAM BOX OFFICE</text>
+          <path d="M362 152h476" fill="none" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 24" stroke-linecap="round" filter="url(#softglow)"/>
+          <!-- side playbills -->
+          <rect x="362" y="176" width="76" height="270" rx="2" fill="#F2E7D2" opacity=".94"/>
+          <text x="400" y="198" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="9" letter-spacing="2" fill="#7B1113">THE BILL</text>
+          <g stroke="#7B1113" stroke-opacity=".45"><path d="M372 212h56M372 228h56M372 244h56M372 260h56M372 276h56M372 292h56M372 308h56M372 324h44"/></g>
+          <rect x="762" y="176" width="76" height="270" rx="2" fill="#F2E7D2" opacity=".94"/>
+          <text x="800" y="198" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="9" letter-spacing="2" fill="#7B1113">PINTS</text>
+          <g stroke="#7B1113" stroke-opacity=".45"><path d="M772 212h56M772 228h56M772 244h56M772 260h56M772 276h56M772 292h56"/></g>
+          <!-- ticket window -->
+          <path d="M450 470V320a150 150 0 0 1 300 0v150z" fill="#3A1A1C"/>
+          <path d="M450 470V320a150 150 0 0 1 300 0v150z" fill="#FF5A2B" opacity=".18"/>
+          <path d="M450 470V320a150 150 0 0 1 300 0v150" fill="none" stroke="#C89B3C" stroke-width="4"/>
+          <path d="M450 470V320a150 150 0 0 1 300 0v150" fill="none" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 24" stroke-linecap="round" filter="url(#softglow)"/>
+          <g stroke="#C89B3C" stroke-width="1.6" opacity=".8"><path d="M478 250v50M514 232v68M550 222v78M586 218v82M622 222v78M658 232v68M694 250v50"/><path d="M456 262h288"/></g>
+          <g><rect x="466" y="418" width="268" height="52" fill="#20090B"/>
+             <rect x="476" y="428" width="42" height="34" rx="5" fill="#E8A9A0"/><rect x="524" y="428" width="42" height="34" rx="5" fill="#93B08A"/>
+             <rect x="572" y="428" width="42" height="34" rx="5" fill="#F0E2C6"/><rect x="620" y="428" width="42" height="34" rx="5" fill="#E8B44A"/>
+             <rect x="668" y="428" width="42" height="34" rx="5" fill="#6B4423"/></g>
+          <use href="#figure2" x="668" y="322" width="46" height="138" style="color:#F3DFA8" opacity=".32"/>
+          <g fill="#E0C79B"><path d="M486 400l9-28 9 28zM506 400l9-28 9 28zM526 400l9-28 9 28z"/></g>
+          <path d="M478 400h72" stroke="#C89B3C" stroke-width="3"/>
+          <!-- ledge -->
+          <rect x="428" y="464" width="344" height="18" rx="3" fill="url(#terrazzo)"/>
+          <!-- base -->
+          <rect x="350" y="482" width="500" height="188" fill="url(#lacquer)"/>
+          <g stroke="#C89B3C" stroke-width="2" fill="none"><rect x="374" y="502" width="200" height="146" rx="3"/><rect x="602" y="502" width="224" height="146" rx="3"/></g>
+          <circle cx="474" cy="575" r="30" fill="none" stroke="#C89B3C" stroke-width="2.5"/>
+          <use href="#horse" x="452" y="558" width="44" height="34" style="color:#C89B3C"/>
+          <text x="714" y="582" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="16" letter-spacing="6" fill="#E7C878">EST. 2026</text>
+          <rect x="344" y="656" width="512" height="14" fill="url(#brass)"/>
+          <use href="#figure" x="880" y="526" width="48" height="144" style="color:#2A0A0C" opacity=".4"/>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="350" y1="718" x2="850" y2="718"/><line stroke="#7A5C4C" stroke-width="1" x1="350" y1="710" x2="350" y2="726"/><line stroke="#7A5C4C" stroke-width="1" x1="850" y1="710" x2="850" y2="726"/>
+            <text x="600" y="740" text-anchor="middle">2500 FRONTAGE</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="450" y1="686" x2="750" y2="686"/><line stroke="#7A5C4C" stroke-width="1" x1="450" y1="678" x2="450" y2="694"/><line stroke="#7A5C4C" stroke-width="1" x1="750" y1="678" x2="750" y2="694"/>
+            <text x="600" y="704" text-anchor="middle">1500 WINDOW</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1004" y1="464" x2="1004" y2="670"/><line stroke="#7A5C4C" stroke-width="1" x1="996" y1="464" x2="1012" y2="464"/><line stroke="#7A5C4C" stroke-width="1" x1="996" y1="670" x2="1012" y2="670"/>
+            <text x="1020" y="572">1030</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1104" y1="30" x2="1104" y2="670"/><line stroke="#7A5C4C" stroke-width="1" x1="1096" y1="30" x2="1112" y2="30"/><line stroke="#7A5C4C" stroke-width="1" x1="1096" y1="670" x2="1112" y2="670"/>
+            <text x="1064" y="22">3200</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M456 262h-274" fill="none"/><text x="16" y="258">BRASS GRILLE, 36 c/c</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M374 575h-192" fill="none"/><text x="16" y="571">1200 DEEP UNIT — WALL FIXED</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:50 &middot; all dimensions in mm &middot; figure at 1700 mm</span><span>III-B &middot; The Marquee Window</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Footprint</dt><dd><b>2500 × 1200 mm</b> against a wall or pillar — 30 sq ft of licensed area.</dd>
+            <dt>Window</dt><dd>1500 × 1300 mm arched opening, sill at <b>1030 mm</b>, full brass ticket grille at 36 mm centres over the upper half.</dd>
+            <dt>Cold</dt><dd>One 8-pan well plus a 200 L undercounter. Everything is single-sided, so the back panel carries all services.</dd>
+            <dt>Power</dt><dd><b>3.2 kW</b>. Single 16 A point behind the back panel.</dd>
+            <dt>Fixing</dt><dd>Free-standing on levelling feet, top-restrained to the pillar with two brackets. No coring, no chemical anchors — most malls forbid both.</dd>
+            <dt>Transport</dt><dd>Three modules, largest 1250 × 1200 × 2200 mm. Fits a standard tempo; no crane.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>Cheapest way into a good mall.</b> Inline licence fees run roughly half an atrium island, and there are many more inline positions to negotiate for.</li>
+            <li><b>One window, one queue, one server.</b> Lowest staffing of any format here — genuinely operable by one trained person on a weekday.</li>
+            <li><b>The grille does the identity work.</b> Full-height brass over the window is what makes a counter read as a ticket booth. Do not value-engineer it into a half-grille.</li>
+            <li><b>Trade-off to be honest about:</b> one face means one approach direction, so peak throughput is roughly a third of the Box Office. Take inline positions in high-flow corridors, islands in atria.</li>
+            <li>Both side playbills should be paper in a lit frame, changed weekly. Printed acrylic looks permanent and stops feeling like a bill.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Licensed area</span><span class="v">30 sq ft</span></div>
+        <div class="stat"><span class="k">Build capex</span><span class="v">₹5 – 8 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹4 – 6 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">1 – 2</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">4 weeks</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- III-C ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET III-C</span><h3>The Interval Cart</h3></div>
+        <p class="oneline">A 1.8&nbsp;m retail merchandising unit that folds to storage height nightly. For malls that will only licence you a trolley.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 714" role="img" aria-label="Front elevation of a 1800 mm folding retail merchandising cart with a mast-mounted halo horse sign">
+          <rect width="1200" height="700" fill="#F2E7D2"/><rect width="1200" height="700" fill="url(#grid100)"/>
+          <rect x="0" y="660" width="1200" height="40" fill="#E4D5B8"/>
+          <line x1="0" y1="660" x2="1200" y2="660" stroke="#3B2016" stroke-width="1.6"/>
+          <ellipse cx="600" cy="380" rx="350" ry="300" fill="url(#warmpool)"/>
+          <!-- mast sign -->
+          <g stroke="url(#brass)" stroke-width="9" stroke-linecap="round"><path d="M600 190v92"/></g>
+          <ellipse cx="600" cy="128" rx="94" ry="62" fill="#5E0A0D" stroke="#C89B3C" stroke-width="2.5"/>
+          <g filter="url(#halo)"><use href="#horse" x="552" y="88" width="96" height="72" style="color:#F0D89A"/></g>
+          <text x="600" y="182" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="18" letter-spacing="2" fill="#F3DFA8" filter="url(#softglow)">THEATER</text>
+          <!-- canopy -->
+          <path d="M372 282h456l-16 44H388z" fill="#8E2A2C" stroke="#C89B3C" stroke-width="2"/>
+          <path d="M388 326h424v12c-28 0-24 18-46 18s-20-18-42-18-20 20-42 20-20-20-42-20-20 18-42 18-20-18-42-18-24 18-46 18-24-18-46-18z" fill="#7B1113"/>
+          <path d="M394 348h412" fill="none" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 26" stroke-linecap="round" filter="url(#softglow)"/>
+          <g stroke="url(#brass)" stroke-width="7" stroke-linecap="round"><path d="M396 326v87M804 326v87"/></g>
+          <!-- fold-out menu wings -->
+          <g><path d="M372 372l-84 22v122l84-22z" fill="#F2E7D2" stroke="#C89B3C" stroke-width="2"/>
+             <g stroke="#7B1113" stroke-opacity=".45"><path d="M300 408l58-15M300 428l58-15M300 448l58-15M300 468l58-15M300 488l46-12"/></g>
+             <path d="M828 372l84 22v122l-84-22z" fill="#F2E7D2" stroke="#C89B3C" stroke-width="2"/>
+             <g stroke="#7B1113" stroke-opacity=".45"><path d="M842 393l58 15M842 413l58 15M842 433l58 15M842 453l58 15M842 473l46 12"/></g></g>
+          <!-- counter top + lids -->
+          <rect x="360" y="398" width="480" height="17" rx="3" fill="url(#terrazzo)"/>
+          <g fill="url(#brass)" stroke="#8E6A22" stroke-width="1.5">
+            <ellipse cx="426" cy="398" rx="32" ry="10"/><ellipse cx="510" cy="398" rx="32" ry="10"/>
+            <ellipse cx="594" cy="398" rx="32" ry="10"/><ellipse cx="678" cy="398" rx="32" ry="10"/>
+          </g>
+          <g><rect x="756" y="358" width="52" height="40" rx="4" fill="#3A1A1C" stroke="#C89B3C" stroke-width="1.5"/><text x="782" y="384" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E7C878">POS</text></g>
+          <!-- body -->
+          <rect x="366" y="415" width="468" height="223" rx="4" fill="url(#lacquer)" stroke="#C89B3C" stroke-width="2.5"/>
+          <g stroke="#C89B3C" stroke-width="1.8" fill="none"><rect x="388" y="436" width="192" height="180" rx="3"/><rect x="620" y="436" width="192" height="180" rx="3"/></g>
+          <circle cx="484" cy="526" r="34" fill="none" stroke="#C89B3C" stroke-width="2.5"/>
+          <use href="#horse" x="459" y="507" width="50" height="38" style="color:#C89B3C"/>
+          <text x="716" y="534" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" letter-spacing="5" fill="#E7C878">INTERVAL</text>
+          <!-- casters -->
+          <g><circle cx="410" cy="650" r="15" fill="#3A1A1C"/><circle cx="410" cy="650" r="6" fill="url(#brass)"/>
+             <circle cx="790" cy="650" r="15" fill="#3A1A1C"/><circle cx="790" cy="650" r="6" fill="url(#brass)"/></g>
+          <!-- stanchion -->
+          <g><rect x="944" y="566" width="7" height="94" fill="url(#brass)"/><circle cx="947" cy="560" r="8" fill="#C89B3C"/><ellipse cx="947" cy="660" rx="18" ry="5" fill="#8E6A22"/></g>
+          <use href="#figure" x="1010" y="516" width="48" height="144" style="color:#2A0A0C" opacity=".38"/>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="366" y1="682" x2="834" y2="682"/><line stroke="#7A5C4C" stroke-width="1" x1="366" y1="674" x2="366" y2="690"/><line stroke="#7A5C4C" stroke-width="1" x1="834" y1="674" x2="834" y2="690"/>
+            <text x="600" y="698" text-anchor="middle">1800 CART LENGTH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="288" y1="592" x2="912" y2="592" stroke-dasharray="4 4" opacity=".6"/>
+            <text x="216" y="588" fill="#7A5C4C">2400 WINGS OUT</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="880" y1="398" x2="880" y2="660"/><line stroke="#7A5C4C" stroke-width="1" x1="872" y1="398" x2="888" y2="398"/><line stroke="#7A5C4C" stroke-width="1" x1="872" y1="660" x2="888" y2="660"/>
+            <text x="896" y="536">1010</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1120" y1="66" x2="1120" y2="660"/><line stroke="#7A5C4C" stroke-width="1" x1="1112" y1="66" x2="1128" y2="66"/><line stroke="#7A5C4C" stroke-width="1" x1="1112" y1="660" x2="1128" y2="660"/>
+            <text x="1080" y="58">2280</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M288 440h-96" fill="none"/><text x="16" y="436">FOLD-DOWN PLAYBILL WING</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M552 128h-360" fill="none" stroke-dasharray="3 3"/><text x="16" y="124">360 HALO HORSE ON MAST</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M600 250h-408" fill="none"/><text x="16" y="246">MAST DROPS TO 2100 NIGHTLY</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:38 &middot; all dimensions in mm &middot; figure at 1700 mm</span><span>III-C &middot; The Interval Cart</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Footprint</dt><dd><b>1800 × 900 mm</b> parked; 2400 mm across with both playbill wings folded out.</dd>
+            <dt>Folded state</dt><dd>Mast drops and canopy folds to <b>2100 mm</b> overall height for the nightly move to the service corridor.</dd>
+            <dt>Cold</dt><dd>4-well pozzetti on an integrated compressor. 6-hour eutectic holdover as standard so a power cut is not a write-off.</dd>
+            <dt>Power</dt><dd><b>1.4 kW</b>, single 6 A point. Fully compliant with most mall RMU electrical caps.</dd>
+            <dt>Water</dt><dd>12 L fresh / 12 L waste onboard. Dipper well only — no sink.</dd>
+            <dt>Finish</dt><dd>Identical lacquer, brass and bulb spec as every other format. Nothing about this reads as "the cheap one".</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>It gets you into malls that will not licence a kiosk.</b> Many premium centres only offer RMU positions to new brands for the first year — this is the door in.</li>
+            <li><b>Same asset works the flea circuit.</b> Wheel it out of the mall on a Friday, trade a weekend market, wheel it back. No second unit needed.</li>
+            <li><b>Design the fold before the finish.</b> The mast and canopy mechanism is the entire engineering risk here; prototype it in MS before releasing the lacquer.</li>
+            <li><b>Four flavours, one queue, no seating.</b> Do not attempt sundaes on this unit — assembly time destroys throughput on a single-server cart.</li>
+            <li>Order the wings in pairs and keep two spares. Fold-out panels are the first thing a mall trolley loses.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Licensed area</span><span class="v">18 sq ft</span></div>
+        <div class="stat"><span class="k">Build capex</span><span class="v">₹3.5 – 5 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹3 – 4.5 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">1</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">3 – 4 weeks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="rule">
+
+<!-- ============ ACT IV ============ -->
+<section id="act4">
+  <div class="wrap">
+    <div class="act">
+      <div class="roman">IV</div>
+      <div>
+        <p class="sec-kicker">Format 04 &middot; Truck &amp; flea</p>
+        <h2>The Touring Company</h2>
+        <p class="why">A format with no rent, no lease and no landlord — it goes where the crowd already is. Treat these as the brand's advance party: they open a city, prove the demand, and hand the address list to the leasing team.</p>
+        <div class="tags"><span class="tag">Zero rent</span><span class="tag">Opens new cities</span><span class="tag">Weather &amp; permit risk</span><span class="tag">Best press asset</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- IV-A ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET IV-A</span><h3>The Caravan</h3></div>
+        <p class="oneline">A 3.4&nbsp;m lacquered trailer with a fold-up bulb awning. Towed to a flea, a wedding or a film set by any mid-size car.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 714" role="img" aria-label="Side elevation of a 3400 mm oxblood lacquered ice cream trailer with a fold-up bulb-lit awning">
+          <rect width="1200" height="700" fill="#F2E7D2"/><rect width="1200" height="700" fill="url(#grid100)"/>
+          <rect x="0" y="640" width="1200" height="60" fill="#DCC9AC"/>
+          <line x1="0" y1="640" x2="1200" y2="640" stroke="#3B2016" stroke-width="1.6"/>
+          <ellipse cx="600" cy="380" rx="480" ry="340" fill="url(#warmpool)"/>
+          <!-- hitch -->
+          <path d="M200 520h-84l-32 30" fill="none" stroke="#8E6A22" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="84" cy="576" r="17" fill="#3A1A1C"/><circle cx="84" cy="576" r="6" fill="#C89B3C"/>
+          <!-- body -->
+          <path d="M200 560V260q0-120 120-120h576q120 0 120 120v300z" fill="url(#lacquerH)"/>
+          <path d="M200 560V260q0-120 120-120h576q120 0 120 120v300" fill="none" stroke="#8E6A22" stroke-width="3"/>
+          <!-- roof cap + beltline -->
+          <path d="M212 224q10-72 108-72h560q98 0 108 72" fill="none" stroke="#C89B3C" stroke-width="3"/>
+          <rect x="200" y="486" width="816" height="12" fill="url(#brass)"/>
+          <rect x="200" y="548" width="816" height="12" fill="url(#brass)"/>
+          <!-- roof sign -->
+          <ellipse cx="608" cy="92" rx="118" ry="52" fill="#5E0A0D" stroke="#C89B3C" stroke-width="2.5"/>
+          <g filter="url(#halo)"><use href="#horse" x="560" y="52" width="96" height="72" style="color:#F0D89A"/></g>
+          <text x="608" y="132" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="19" letter-spacing="2" fill="#F3DFA8" filter="url(#softglow)">THEATER</text>
+          <g stroke="url(#brass)" stroke-width="6"><path d="M560 140v14M656 140v14"/></g>
+          <!-- fold-up awning -->
+          <path d="M318 250h580l-8-96H310z" fill="#8E2A2C" stroke="#C89B3C" stroke-width="2"/>
+          <path d="M330 252h556" fill="none" stroke="#F7E3AE" stroke-width="7" stroke-dasharray="0 28" stroke-linecap="round" filter="url(#softglow)"/>
+          <text x="608" y="212" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" letter-spacing="9" fill="#E7C878">ICE CREAM</text>
+          <g stroke="url(#brass)" stroke-width="5" stroke-linecap="round"><path d="M340 258l-40 96M876 258l40 96"/></g>
+          <!-- hatch -->
+          <rect x="340" y="284" width="544" height="186" fill="#3A1A1C"/>
+          <rect x="340" y="284" width="544" height="186" fill="#FF5A2B" opacity=".16"/>
+          <rect x="336" y="278" width="552" height="10" fill="url(#brass)"/>
+          <rect x="330" y="462" width="564" height="18" rx="3" fill="url(#terrazzo)"/>
+          <!-- interior -->
+          <g fill="url(#brass)"><rect x="360" y="366" width="220" height="7"/></g>
+          <g fill="#E0C79B"><path d="M376 366l11-32 11 32zM402 366l11-32 11 32zM428 366l11-32 11 32z"/></g>
+          <g fill="#EDE0CB"><rect x="480" y="336" width="20" height="30" rx="3"/><rect x="506" y="336" width="20" height="30" rx="3" fill="#E8A9A0"/><rect x="532" y="336" width="20" height="30" rx="3" fill="#93B08A"/></g>
+          <g><rect x="612" y="412" width="256" height="50" fill="#20090B"/>
+             <rect x="622" y="422" width="42" height="32" rx="5" fill="#E8A9A0"/><rect x="670" y="422" width="42" height="32" rx="5" fill="#93B08A"/>
+             <rect x="718" y="422" width="42" height="32" rx="5" fill="#F0E2C6"/><rect x="766" y="422" width="42" height="32" rx="5" fill="#E8B44A"/>
+             <rect x="814" y="422" width="42" height="32" rx="5" fill="#6B4423"/></g>
+          <use href="#figure2" x="600" y="300" width="46" height="138" style="color:#F3DFA8" opacity=".3"/>
+          <!-- flank graphics -->
+          <circle cx="330" cy="522" r="0" fill="none"/>
+          <g><circle cx="298" cy="522" r="0"/></g>
+          <text x="608" y="530" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="15" letter-spacing="6" fill="#E7C878">A TRAVELLING ICE CREAM COMPANY &middot; EST. 2026</text>
+          <!-- wheels -->
+          <g><circle cx="380" cy="594" r="50" fill="#2A0A0C"/><circle cx="380" cy="594" r="26" fill="url(#brass)"/><circle cx="380" cy="594" r="9" fill="#5E0A0D"/>
+             <g stroke="#8E6A22" stroke-width="2"><path d="M380 568v52M354 594h52M362 576l36 36M398 576l-36 36"/></g>
+             <circle cx="838" cy="594" r="50" fill="#2A0A0C"/><circle cx="838" cy="594" r="26" fill="url(#brass)"/><circle cx="838" cy="594" r="9" fill="#5E0A0D"/>
+             <g stroke="#8E6A22" stroke-width="2"><path d="M838 568v52M812 594h52M820 576l36 36M856 576l-36 36"/></g></g>
+          <!-- guests -->
+          <use href="#figure" x="940" y="496" width="48" height="144" style="color:#2A0A0C" opacity=".42"/>
+          <use href="#figure2" x="986" y="506" width="42" height="134" style="color:#2A0A0C" opacity=".3"/>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="200" y1="668" x2="1016" y2="668"/><line stroke="#7A5C4C" stroke-width="1" x1="200" y1="660" x2="200" y2="676"/><line stroke="#7A5C4C" stroke-width="1" x1="1016" y1="660" x2="1016" y2="676"/>
+            <text x="608" y="686" text-anchor="middle">3400 BODY LENGTH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1060" y1="140" x2="1060" y2="640"/><line stroke="#7A5C4C" stroke-width="1" x1="1052" y1="140" x2="1068" y2="140"/><line stroke="#7A5C4C" stroke-width="1" x1="1052" y1="640" x2="1068" y2="640"/>
+            <text x="1076" y="396">2085</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1120" y1="40" x2="1120" y2="640"/><line stroke="#7A5C4C" stroke-width="1" x1="1112" y1="40" x2="1128" y2="40"/><line stroke="#7A5C4C" stroke-width="1" x1="1112" y1="640" x2="1128" y2="640"/>
+            <text x="1076" y="32">2500 W/ SIGN</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="152" y1="462" x2="152" y2="640"/><line stroke="#7A5C4C" stroke-width="1" x1="144" y1="462" x2="160" y2="462"/><line stroke="#7A5C4C" stroke-width="1" x1="144" y1="640" x2="160" y2="640"/>
+            <text x="26" y="450">890 SERVE</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M300 354h-152" fill="none"/><text x="16" y="350">GAS-STRUT AWNING, 900 PROJ.</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M490 92h-342" fill="none" stroke-dasharray="3 3"/><text x="16" y="88">360 HALO HORSE, ROOF POD</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Side elevation &middot; scale 1:42 &middot; all dimensions in mm &middot; figures at 1700 mm</span><span>IV-A &middot; The Caravan</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Dimensions</dt><dd>Body <b>3400 × 1900 mm</b>, 2085 mm high closed, 2500 mm with the roof pod. Kerb weight target under 750 kg so it tows unbraked.</dd>
+            <dt>Chassis</dt><dd>Galvanised twin-axle trailer chassis, independent suspension, jockey wheel and four corner steadies.</dd>
+            <dt>Body</dt><dd>MS frame, 1.2 mm aluminium skin, PU gloss RAL 3005. Brass beltlines are anodised aluminium on a mobile unit, not solid brass — weight and theft.</dd>
+            <dt>Awning</dt><dd>Gas-strut fold-up flap, 900 mm projection, festoon on a low-voltage circuit so it is safe in rain.</dd>
+            <dt>Power</dt><dd><b>2.2 kW</b> on a 16 A hook-up, or a 3.5 kVA inverter generator towed separately. Silent-spec generator only — a market will move you on otherwise.</dd>
+            <dt>Water</dt><dd>60 L fresh, 60 L waste, 12 V pump, water heater for handwash. This is a licensing requirement in most Indian municipal food-vending rules.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>It is the brand's advance party.</b> Trade a flea in a new city for six weekends and you learn the demand and the price point before a leasing agent shows you a single site.</li>
+            <li><b>Second revenue line: hire.</b> Weddings, brand launches and film shoots will pay ₹35k–₹1L a day for this object. That alone can cover the build in a season.</li>
+            <li><b>Weight is the design constraint, not looks.</b> Every kilogram over 750 changes the towing licence conversation. Fix the weight budget before the joinery drawings.</li>
+            <li><b>Do not fit soft-serve.</b> Vibration and level tolerance make it unreliable on a towed unit. Pozzetti only.</li>
+            <li>Carry a printed set of the FSSAI mobile-vending licence and municipal permits in the unit at all times — flea organisers check.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Pitch size</span><span class="v">4 × 3 m</span></div>
+        <div class="stat"><span class="k">Build capex</span><span class="v">₹12 – 18 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹5 – 8 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">2</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">8 – 10 weeks</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- IV-B ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET IV-B</span><h3>The Trunk Show</h3></div>
+        <p class="oneline">A 3 × 3&nbsp;m flea pitch that packs into four road cases and a car boot. Two people build it in forty minutes.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 714" role="img" aria-label="Front elevation of a 3 by 3 metre demountable flea market ice cream stall built from flight cases and a steel proscenium frame">
+          <rect width="1200" height="700" fill="#F2E7D2"/><rect width="1200" height="700" fill="url(#grid100)"/>
+          <rect x="0" y="650" width="1200" height="50" fill="#D6C2A4"/>
+          <line x1="0" y1="650" x2="1200" y2="650" stroke="#3B2016" stroke-width="1.6"/>
+          <ellipse cx="600" cy="390" rx="400" ry="330" fill="url(#warmpool)"/>
+          <!-- steel portal -->
+          <rect x="270" y="56" width="660" height="40" fill="#5E0A0D" stroke="#C89B3C" stroke-width="2"/>
+          <rect x="270" y="96" width="18" height="554" fill="#6E1214" stroke="#8E6A22" stroke-width="1.5"/>
+          <rect x="912" y="96" width="18" height="554" fill="#6E1214" stroke="#8E6A22" stroke-width="1.5"/>
+          <text x="600" y="84" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="24" letter-spacing="4" fill="#F3DFA8" filter="url(#softglow)">THEATER ICE CREAM</text>
+          <!-- valance -->
+          <path d="M288 96h624v34c-34 0-30 26-58 26s-26-26-56-26-26 28-56 28-26-28-56-28-26 26-56 26-26-26-56-26-30 26-58 26-30-26-58-26z" fill="#8E2A2C"/>
+          <path d="M292 150h616" fill="none" stroke="#F7E3AE" stroke-width="7" stroke-dasharray="0 28" stroke-linecap="round" filter="url(#softglow)"/>
+          <!-- backdrop -->
+          <rect x="288" y="150" width="624" height="330" fill="url(#lacquerH)"/>
+          <g filter="url(#halo)"><use href="#horse" x="528" y="196" width="144" height="108" style="color:#F0D89A"/></g>
+          <text x="600" y="358" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" letter-spacing="8" fill="#E7C878">A TRAVELLING COMPANY</text>
+          <path d="M470 380h260" stroke="#C89B3C" stroke-width="1.5"/>
+          <text x="600" y="410" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="4" fill="#C89B3C">SIX FLAVOURS &middot; NO SEATS &middot; NO WAITING</text>
+          <!-- festoon across -->
+          <path d="M288 168q312 74 624 0" fill="none" stroke="#F7E3AE" stroke-width="7" stroke-dasharray="0 34" stroke-linecap="round" filter="url(#softglow)" opacity=".9"/>
+          <!-- flight case counters -->
+          <g>
+            <rect x="330" y="466" width="270" height="184" rx="4" fill="url(#lacquer)"/>
+            <rect x="600" y="466" width="270" height="184" rx="4" fill="url(#lacquer)"/>
+            <g fill="none" stroke="#C89B3C" stroke-width="3">
+              <rect x="330" y="466" width="270" height="184" rx="4"/><rect x="600" y="466" width="270" height="184" rx="4"/>
+            </g>
+            <!-- case hardware -->
+            <g fill="url(#brass)">
+              <rect x="338" y="474" width="18" height="18" rx="2"/><rect x="574" y="474" width="18" height="18" rx="2"/><rect x="338" y="624" width="18" height="18" rx="2"/><rect x="574" y="624" width="18" height="18" rx="2"/>
+              <rect x="608" y="474" width="18" height="18" rx="2"/><rect x="844" y="474" width="18" height="18" rx="2"/><rect x="608" y="624" width="18" height="18" rx="2"/><rect x="844" y="624" width="18" height="18" rx="2"/>
+              <rect x="440" y="546" width="52" height="24" rx="3"/><rect x="710" y="546" width="52" height="24" rx="3"/>
+            </g>
+            <g fill="none" stroke="#8E6A22" stroke-width="2"><path d="M446 552h40M446 564h40M716 552h40M716 564h40"/></g>
+          </g>
+          <rect x="318" y="452" width="564" height="18" rx="3" fill="url(#terrazzo)"/>
+          <!-- pozzetti lids -->
+          <g fill="url(#brass)" stroke="#8E6A22" stroke-width="1.5">
+            <ellipse cx="396" cy="452" rx="30" ry="10"/><ellipse cx="472" cy="452" rx="30" ry="10"/><ellipse cx="548" cy="452" rx="30" ry="10"/>
+            <ellipse cx="656" cy="452" rx="30" ry="10"/><ellipse cx="732" cy="452" rx="30" ry="10"/><ellipse cx="808" cy="452" rx="30" ry="10"/>
+          </g>
+          <!-- A-frame -->
+          <g><rect x="988" y="512" width="88" height="98" rx="3" fill="#3A1A1C" stroke="#C89B3C" stroke-width="2"/>
+             <g stroke="#EDE0CB" stroke-opacity=".55" stroke-width="1.5"><path d="M1000 542h64M1000 560h64M1000 578h44"/></g>
+             <path d="M1000 610l-12 40M1064 610l12 40" stroke="#8E6A22" stroke-width="4"/></g>
+          <!-- crates -->
+          <g fill="#6E1214" stroke="#8E6A22" stroke-width="1.5"><rect x="122" y="580" width="96" height="70" rx="3"/><rect x="134" y="524" width="72" height="56" rx="3"/></g>
+          <use href="#horse" x="150" y="536" width="40" height="30" style="color:#C89B3C"/>
+          <!-- staff + guest -->
+          <use href="#figure" x="866" y="506" width="48" height="144" style="color:#2A0A0C" opacity=".4"/>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="270" y1="676" x2="930" y2="676"/><line stroke="#7A5C4C" stroke-width="1" x1="270" y1="668" x2="270" y2="684"/><line stroke="#7A5C4C" stroke-width="1" x1="930" y1="668" x2="930" y2="684"/>
+            <text x="600" y="694" text-anchor="middle">3000 PITCH WIDTH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="962" y1="56" x2="962" y2="650"/><line stroke="#7A5C4C" stroke-width="1" x1="954" y1="56" x2="970" y2="56"/><line stroke="#7A5C4C" stroke-width="1" x1="954" y1="650" x2="970" y2="650"/>
+            <text x="978" y="360">2700</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="240" y1="452" x2="240" y2="650"/><line stroke="#7A5C4C" stroke-width="1" x1="232" y1="452" x2="248" y2="452"/><line stroke="#7A5C4C" stroke-width="1" x1="232" y1="650" x2="248" y2="650"/>
+            <text x="250" y="556">900</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M330 552h-84" fill="none"/><text x="16" y="486">2 × FLIGHT CASE COUNTER</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M288 250h-80" fill="none"/><text x="16" y="246">PRINTED BACKDROP, TENSIONED</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Front elevation &middot; scale 1:45 &middot; all dimensions in mm &middot; figure at 1700 mm</span><span>IV-B &middot; The Trunk Show</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Pitch</dt><dd>Standard <b>3000 × 3000 mm</b> market pitch, 2700 mm to the header — under every gazebo eaves height you will meet.</dd>
+            <dt>Frame</dt><dd>40 × 40 mm powder-coated steel portal, bolt-together, four pieces, no piece over 2 m or 18 kg.</dd>
+            <dt>Counters</dt><dd>Two 1200 × 700 × 900 mm flight cases with brass-effect hardware. The case <em>is</em> the counter — nothing to unpack but the lids.</dd>
+            <dt>Cold</dt><dd>6-pan eutectic pozzetti, charged overnight, holding −14 °C for 8 hours with no power at all.</dd>
+            <dt>Power</dt><dd><b>0 – 600 W</b>. Festoon and POS run off a 500 Wh battery. This is the only format in the pack that can trade fully off-grid.</dd>
+            <dt>Pack-down</dt><dd>Four road cases plus a backdrop tube. Fits a mid-size SUV. Two people, 40 minutes each way.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>The cheapest brand impression you can buy.</b> A weekend at a well-attended flea puts the horse in front of more people than a month of a quiet mall kiosk, for the cost of a pitch fee.</li>
+            <li><b>Off-grid is the real feature.</b> Eutectic pozzetti and a battery mean you can accept pitches nobody else can service, and you are never the stall that lost its power.</li>
+            <li><b>Build three.</b> They are cheap, and three simultaneous weekend pitches across a city is a genuine marketing channel, not a side project.</li>
+            <li><b>Everything must survive being dropped.</b> Spec the backdrop as tensioned fabric on a tube, not a rigid printed board — boards crack in transit and look shabby by week four.</li>
+            <li>Keep the menu to six. The bottleneck at a flea is scooping speed, and every extra pan costs you throughput at peak.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Pitch size</span><span class="v">3 × 3 m</span></div>
+        <div class="stat"><span class="k">Build capex</span><span class="v">₹4.5 – 7 L</span></div>
+        <div class="stat"><span class="k">Equipment</span><span class="v">₹2.5 – 4 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">2</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">3 weeks</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- IV-C ---------- -->
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><span class="sheet-code">SHEET IV-C</span><h3>The Grand Tour</h3></div>
+        <p class="oneline">A 5.5&nbsp;m truck with a roof marquee and a full production galley. This one does not visit a food-truck park — it headlines it.</p>
+      </div>
+      <div class="sheet-draw">
+        <svg viewBox="0 0 1200 714" role="img" aria-label="Side elevation of a 5500 mm ice cream food truck with roof marquee blade, side serving hatch and awning">
+          <rect width="1200" height="700" fill="#F2E7D2"/><rect width="1200" height="700" fill="url(#grid100)"/>
+          <rect x="0" y="650" width="1200" height="50" fill="#DCC9AC"/>
+          <line x1="0" y1="650" x2="1200" y2="650" stroke="#3B2016" stroke-width="1.6"/>
+          <ellipse cx="640" cy="360" rx="560" ry="330" fill="url(#warmpool)"/>
+          <!-- cab -->
+          <path d="M78 546V400l52-96q10-18 32-18h168v260z" fill="url(#lacquerH)" stroke="#8E6A22" stroke-width="2"/>
+          <path d="M148 310h140v78H118z" fill="#2E1417" stroke="#C89B3C" stroke-width="2"/>
+          <circle cx="102" cy="418" r="13" fill="#F7E3AE" filter="url(#softglow)"/>
+          <rect x="86" y="452" width="34" height="12" rx="3" fill="#8E6A22"/>
+          <!-- body -->
+          <rect x="330" y="96" width="793" height="450" fill="url(#lacquerH)" stroke="#8E6A22" stroke-width="2"/>
+          <rect x="322" y="96" width="809" height="14" fill="url(#brass)"/>
+          <rect x="330" y="470" width="793" height="12" fill="url(#brass)"/>
+          <rect x="330" y="530" width="793" height="12" fill="url(#brass)"/>
+          <!-- roof marquee blade -->
+          <rect x="620" y="16" width="342" height="80" rx="4" fill="#5E0A0D" stroke="#C89B3C" stroke-width="2.5"/>
+          <g filter="url(#halo)"><use href="#horse" x="636" y="20" width="94" height="70" style="color:#F0D89A"/></g>
+          <text x="748" y="72" font-family="Alfa Slab One, serif" font-size="34" letter-spacing="2" fill="#F3DFA8" filter="url(#softglow)">THEATER</text>
+          <path d="M634 92h334" fill="none" stroke="#F7E3AE" stroke-width="6" stroke-dasharray="0 22" stroke-linecap="round" filter="url(#softglow)"/>
+          <!-- awning -->
+          <path d="M448 170h480l30-58H418z" fill="#8E2A2C" stroke="#C89B3C" stroke-width="2"/>
+          <g stroke="url(#brass)" stroke-width="6" stroke-linecap="round"><path d="M460 176l-32 74M916 176l32 74"/></g>
+          <path d="M458 174h460" fill="none" stroke="#F7E3AE" stroke-width="7" stroke-dasharray="0 26" stroke-linecap="round" filter="url(#softglow)"/>
+          <!-- hatch -->
+          <rect x="470" y="188" width="430" height="188" fill="#3A1A1C"/>
+          <rect x="470" y="188" width="430" height="188" fill="#FF5A2B" opacity=".16"/>
+          <path d="M482 376V262a153 153 0 0 1 306 0v114" fill="none" stroke="#C89B3C" stroke-width="4" opacity=".9"/>
+          <rect x="470" y="188" width="430" height="188" fill="none" stroke="#C89B3C" stroke-width="3"/>
+          <rect x="458" y="368" width="454" height="18" rx="3" fill="url(#terrazzo)"/>
+          <!-- interior -->
+          <g><rect x="490" y="316" width="250" height="52" fill="#20090B"/>
+             <rect x="500" y="328" width="40" height="32" rx="5" fill="#E8A9A0"/><rect x="546" y="328" width="40" height="32" rx="5" fill="#93B08A"/>
+             <rect x="592" y="328" width="40" height="32" rx="5" fill="#F0E2C6"/><rect x="638" y="328" width="40" height="32" rx="5" fill="#E8B44A"/>
+             <rect x="684" y="328" width="40" height="32" rx="5" fill="#6B4423"/></g>
+          <rect x="492" y="256" width="220" height="7" fill="url(#brass)"/>
+          <g fill="#E0C79B"><path d="M506 256l11-32 11 32zM532 256l11-32 11 32zM558 256l11-32 11 32z"/></g>
+          <g fill="#EDE0CB"><rect x="612" y="226" width="19" height="30" rx="3"/><rect x="637" y="226" width="19" height="30" rx="3" fill="#E8A9A0"/><rect x="662" y="226" width="19" height="30" rx="3" fill="#93B08A"/></g>
+          <use href="#figure2" x="800" y="212" width="48" height="144" style="color:#F3DFA8" opacity=".32"/>
+          <text x="864" y="220" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="12" letter-spacing="4" fill="#E7C878">BOX</text>
+          <text x="864" y="238" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="12" letter-spacing="4" fill="#E7C878">OFFICE</text>
+          <!-- rear flank graphic + stage door -->
+          <circle cx="1000" cy="300" r="66" fill="none" stroke="#C89B3C" stroke-width="3"/>
+          <use href="#horse" x="952" y="264" width="96" height="72" style="color:#C89B3C"/>
+          <text x="1000" y="408" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="14" letter-spacing="5" fill="#E7C878">EST. 2026</text>
+          <rect x="1044" y="188" width="72" height="278" rx="3" fill="#6E1214" stroke="#C89B3C" stroke-width="2"/>
+          <text x="1080" y="336" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#C89B3C" transform="rotate(-90 1080 336)">STAGE DOOR</text>
+          <circle cx="1056" cy="330" r="4" fill="#C89B3C"/>
+          <!-- flank strapline -->
+          <text x="640" y="512" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="16" letter-spacing="7" fill="#E7C878">ICE CREAM &middot; MADE ON BOARD &middot; SCOOPED TO ORDER</text>
+          <!-- wheels -->
+          <g><circle cx="238" cy="598" r="52" fill="#2A0A0C"/><circle cx="238" cy="598" r="26" fill="url(#brass)"/><circle cx="238" cy="598" r="9" fill="#5E0A0D"/>
+             <circle cx="946" cy="598" r="52" fill="#2A0A0C"/><circle cx="946" cy="598" r="26" fill="url(#brass)"/><circle cx="946" cy="598" r="9" fill="#5E0A0D"/>
+             <circle cx="1052" cy="598" r="52" fill="#2A0A0C"/><circle cx="1052" cy="598" r="26" fill="url(#brass)"/><circle cx="1052" cy="598" r="9" fill="#5E0A0D"/></g>
+          <rect x="200" y="546" width="940" height="18" fill="#3A1A1C"/>
+          <!-- guests -->
+          <use href="#figure" x="368" y="506" width="48" height="144" style="color:#2A0A0C" opacity=".42"/>
+          <use href="#figure2" x="414" y="516" width="42" height="134" style="color:#2A0A0C" opacity=".3"/>
+          <!-- dims -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.4" paint-order="stroke">
+            <line stroke="#7A5C4C" stroke-width="1" x1="78" y1="676" x2="1123" y2="676"/><line stroke="#7A5C4C" stroke-width="1" x1="78" y1="668" x2="78" y2="684"/><line stroke="#7A5C4C" stroke-width="1" x1="1123" y1="668" x2="1123" y2="684"/>
+            <text x="600" y="694" text-anchor="middle">5500 OVERALL LENGTH</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1160" y1="96" x2="1160" y2="650"/><line stroke="#7A5C4C" stroke-width="1" x1="1152" y1="96" x2="1168" y2="96"/><line stroke="#7A5C4C" stroke-width="1" x1="1152" y1="650" x2="1168" y2="650"/>
+            <text x="1120" y="88">2915</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="1184" y1="16" x2="1184" y2="650"/><line stroke="#7A5C4C" stroke-width="1" x1="1176" y1="16" x2="1192" y2="16"/><line stroke="#7A5C4C" stroke-width="1" x1="1176" y1="650" x2="1192" y2="650"/>
+            <text x="1130" y="12">3335 W/ BLADE</text>
+            <line stroke="#7A5C4C" stroke-width="1" x1="40" y1="368" x2="40" y2="650"/><line stroke="#7A5C4C" stroke-width="1" x1="32" y1="368" x2="48" y2="368"/><line stroke="#7A5C4C" stroke-width="1" x1="32" y1="650" x2="48" y2="650"/>
+            <text x="16" y="500" transform="rotate(-90 16 500)">1485 SERVE</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B2016" stroke="#F2E7D2" stroke-width="3.6" paint-order="stroke">
+            <path stroke="#7A5C4C" stroke-width="1" d="M418 130h-306" fill="none"/><text x="16" y="126">AWNING, 800 PROJECTION</text>
+            <path stroke="#7A5C4C" stroke-width="1" d="M470 220H130" fill="none" stroke-dasharray="3 3"/><text x="16" y="216">2200 × 1000 SERVICE HATCH</text>
+          </g>
+        </svg>
+      </div>
+      <div class="drawcap"><span>Side elevation &middot; scale 1:53 &middot; all dimensions in mm &middot; figures at 1700 mm</span><span>IV-C &middot; The Grand Tour</span></div>
+      <div class="sheet-body">
+        <div>
+          <p class="panel-title">Build &amp; services</p>
+          <dl class="spec">
+            <dt>Base vehicle</dt><dd>3.5 – 5 t LCV, wheelbase 3300 mm min. Body <b>5500 × 2100 mm</b>, 2915 mm high, 3335 mm with the blade — check every underpass on the route.</dd>
+            <dt>Hatch</dt><dd><b>2200 × 1000 mm</b> with an 800 mm gas-strut awning, serving ledge at 1485 mm above ground. Supply a 200 mm step platform.</dd>
+            <dt>Cold</dt><dd>10-pan display, batch freezer, blast chiller, 300 L reach-in. Yes, it can genuinely produce on board.</dd>
+            <dt>Power</dt><dd><b>7.5 kVA</b> silent diesel generator plus 5 kWh lithium buffer, or shore power on a 32 A hook-up when the site allows.</dd>
+            <dt>Water</dt><dd>150 L fresh, 150 L waste, water heater, two-bowl sink and a separate handwash — this is the minimum most food-safety inspections expect on a production truck.</dd>
+            <dt>Blade sign</dt><dd>Must be removable in under 5 minutes with two people. Build the mounting as a slot-and-pin, not a bolted flange.</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="panel-title">Why this one wins</p>
+          <ul class="notes">
+            <li><b>It is a flagship that drives to the customer.</b> On-board production means it can trade for three days at a festival without a resupply run.</li>
+            <li><b>Take the anchor pitch, not a pitch.</b> At this size and with a lit blade, negotiate the corner position at a truck park — the marquee is visible from the entry and does the pulling for the whole row.</li>
+            <li><b>Honest warning: this is a vehicle business.</b> Driver, permits, generator servicing, RTO compliance and monsoon downtime are real recurring costs the parlour formats do not carry.</li>
+            <li><b>Do not build this first.</b> Prove the product on IV-A or IV-B. This truck is only worth it once you have a proven flavour range and an events pipeline to fill the calendar.</li>
+            <li>Wrap the generator in an acoustic box and hang it at the rear axle. Generator noise is the single most common reason trucks lose good pitches.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="stat"><span class="k">Pitch size</span><span class="v">7 × 4 m</span></div>
+        <div class="stat"><span class="k">Build capex</span><span class="v">₹22 – 32 L</span></div>
+        <div class="stat"><span class="k">Vehicle + kit</span><span class="v">₹18 – 28 L</span></div>
+        <div class="stat"><span class="k">Staff / shift</span><span class="v">3</span></div>
+        <div class="stat"><span class="k">Build time</span><span class="v">12 – 16 weeks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="rule">
+
+<!-- ============ ENCORE ============ -->
+<section id="encore">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">Encore &middot; formats you did not ask for</p>
+      <h2>Seven More Doors <em>— ranked by how soon I'd open them</em></h2>
+      <p>Everything above answers the brief. These are the routes worth adding, in the order I would pursue them. The first three are near-obvious for a theatre-themed brand; the last two are optional experiments once the core is running.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <svg viewBox="0 0 340 100" style="width:100%;height:auto;margin-bottom:14px" aria-hidden="true">
+          <rect width="340" height="100" rx="3" fill="#1B0507"/>
+          <rect x="20" y="16" width="300" height="34" rx="2" fill="#20090B" stroke="#8E6A22"/>
+          <text x="170" y="39" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="14" letter-spacing="5" fill="#E7C878">SCREEN 4 &middot; 7:40</text>
+          <rect x="60" y="60" width="220" height="28" rx="3" fill="url(#lacquer)" stroke="#C89B3C"/>
+          <path d="M74 60h192" stroke="#F7E3AE" stroke-width="4" stroke-dasharray="0 18" stroke-linecap="round"/>
+          <use href="#horse" x="150" y="62" width="34" height="26" style="color:#C89B3C"/>
+        </svg>
+        <p class="role">Priority 1 &middot; do this next</p>
+        <h4>The Real Interval</h4>
+        <p>A concession counter inside multiplexes and single-screen theatres. Every argument for the brand is already made by the room you are standing in — the theme stops being decoration and becomes literal.</p>
+        <ul>
+          <li>Revenue-share licence, not rent. Capex close to Sheet I-A.</li>
+          <li>Interval is a 12-minute demand spike — spec pre-scooped tubs, not made-to-order.</li>
+          <li>Ask for the interval slide as part of the deal; it is free advertising to a captive room.</li>
+        </ul>
+        <span class="cap">₹7 – 11 L &middot; 45 sq ft &middot; rev-share 18–25%</span>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 340 100" style="width:100%;height:auto;margin-bottom:14px" aria-hidden="true">
+          <rect width="340" height="100" rx="3" fill="#1B0507"/>
+          <g stroke="#8E6A22" stroke-width="1" opacity=".5"><path d="M0 74h340M0 84h340"/></g>
+          <rect x="112" y="18" width="116" height="66" rx="3" fill="url(#lacquer)" stroke="#C89B3C" stroke-width="1.5"/>
+          <path d="M124 44h92v22h-92z" fill="#3A1A1C"/>
+          <use href="#horse" x="152" y="20" width="36" height="27" style="color:#F0D89A"/>
+          <g fill="#2A0A0C" opacity=".5"><circle cx="70" cy="52" r="8"/><rect x="62" y="60" width="17" height="24" rx="6"/><circle cx="278" cy="56" r="7"/><rect x="271" y="63" width="15" height="21" rx="5"/></g>
+        </svg>
+        <p class="role">Priority 2</p>
+        <h4>The Stage Door</h4>
+        <p>A 25 sq ft micro-booth for airport piers, metro concourses and station forecourts. One server, four flavours, pre-packed cones, and an average dwell of ninety seconds.</p>
+        <ul>
+          <li>Highest revenue per square foot of anything in this pack.</li>
+          <li>Concession tenders are slow and competitive — start the paperwork a year ahead.</li>
+          <li>Fixed menu, fixed price, card-only. Speed is the entire product.</li>
+        </ul>
+        <span class="cap">₹6 – 9 L &middot; 25 sq ft &middot; tender-led</span>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 340 100" style="width:100%;height:auto;margin-bottom:14px" aria-hidden="true">
+          <rect width="340" height="100" rx="3" fill="#1B0507"/>
+          <g><rect x="30" y="30" width="80" height="54" rx="3" fill="#20090B" stroke="#8E6A22"/><rect x="120" y="30" width="80" height="54" rx="3" fill="#20090B" stroke="#8E6A22"/></g>
+          <g fill="url(#brass)"><rect x="42" y="42" width="56" height="6"/><rect x="132" y="42" width="56" height="6"/></g>
+          <g><rect x="228" y="34" width="34" height="50" rx="4" fill="#EDE0CB"/><rect x="272" y="34" width="34" height="50" rx="4" fill="#E8A9A0"/></g>
+          <use href="#horse" x="230" y="38" width="30" height="22" style="color:#7B1113"/>
+          <use href="#horse" x="274" y="38" width="30" height="22" style="color:#7B1113"/>
+        </svg>
+        <p class="role">Priority 3 &middot; the quiet one that pays</p>
+        <h4>Backstage</h4>
+        <p>A delivery-only production kitchen making pints for aggregators, quick-commerce and your own site network. No frontage, no fit-out theatre, no walk-in traffic — and the best gross margin in the business.</p>
+        <ul>
+          <li>Doubles as the commissary that supplies every Matinee, pop-up, cart and truck.</li>
+          <li>Pint packaging is the brand's only shelf presence — treat the sleeve as a shopfront.</li>
+          <li>Removes the flagship's production burden if II-C is delayed.</li>
+        </ul>
+        <span class="cap">₹18 – 28 L &middot; 600 sq ft &middot; industrial rent</span>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 340 100" style="width:100%;height:auto;margin-bottom:14px" aria-hidden="true">
+          <rect width="340" height="100" rx="3" fill="#1B0507"/>
+          <path d="M96 26h148l-10 18H106z" fill="#8E2A2C" stroke="#C89B3C"/>
+          <path d="M108 44h124" stroke="#F7E3AE" stroke-width="4" stroke-dasharray="0 16" stroke-linecap="round"/>
+          <rect x="112" y="50" width="116" height="34" rx="3" fill="url(#lacquer)" stroke="#C89B3C"/>
+          <use href="#horse" x="154" y="54" width="32" height="24" style="color:#C89B3C"/>
+          <circle cx="128" cy="88" r="7" fill="#3A1A1C"/><circle cx="212" cy="88" r="7" fill="#3A1A1C"/>
+          <g fill="#EDE0CB" opacity=".55"><circle cx="52" cy="40" r="10"/><circle cx="288" cy="46" r="9"/></g>
+        </svg>
+        <p class="role">Priority 4 &middot; revenue with no rent</p>
+        <h4>The Encore Cart</h4>
+        <p>The I-B trolley, hired out for weddings, brand launches, film shoots and corporate days with two staff in costume. Same asset, second business.</p>
+        <ul>
+          <li>Day rates typically ₹35k – ₹1.2 L depending on covers and duration.</li>
+          <li>Owns the wedding season, which is exactly when mall footfall dips.</li>
+          <li>Needs a dedicated events coordinator once bookings pass roughly six a month.</li>
+        </ul>
+        <span class="cap">No new capex &middot; uses I-B or IV-A</span>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 340 100" style="width:100%;height:auto;margin-bottom:14px" aria-hidden="true">
+          <rect width="340" height="100" rx="3" fill="#1B0507"/>
+          <rect x="90" y="34" width="160" height="14" rx="3" fill="url(#terrazzo)"/>
+          <rect x="98" y="48" width="144" height="34" rx="3" fill="url(#lacquer)" stroke="#C89B3C"/>
+          <g stroke="url(#brass)" stroke-width="3"><path d="M104 34v-16M236 34v-16"/></g>
+          <circle cx="112" cy="88" r="6" fill="#3A1A1C"/><circle cx="228" cy="88" r="6" fill="#3A1A1C"/>
+          <g><circle cx="140" cy="24" r="9" fill="#E8A9A0"/><circle cx="168" cy="22" r="9" fill="#93B08A"/><circle cx="196" cy="24" r="9" fill="#F0E2C6"/></g>
+          <use href="#horse" x="152" y="54" width="32" height="24" style="color:#C89B3C"/>
+        </svg>
+        <p class="role">Priority 5</p>
+        <h4>The Dress Circle</h4>
+        <p>A licensed dessert trolley wheeled between tables in partner hotels and fine-dining rooms. You supply the trolley, the product and the training; the venue supplies the room and the covers.</p>
+        <ul>
+          <li>Positions the brand at a premium price point without opening a premium site.</li>
+          <li>Wholesale margin, zero operating exposure.</li>
+          <li>Only works with a genuinely strong flavour range — this audience will notice.</li>
+        </ul>
+        <span class="cap">₹3 – 4.5 L per trolley &middot; wholesale</span>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 340 100" style="width:100%;height:auto;margin-bottom:14px" aria-hidden="true">
+          <rect width="340" height="100" rx="3" fill="#1B0507"/>
+          <rect x="70" y="26" width="200" height="58" rx="4" fill="url(#lacquer)" stroke="#C89B3C" stroke-width="1.5"/>
+          <rect x="84" y="38" width="172" height="20" rx="2" fill="#2E1417" stroke="#8E6A22"/>
+          <g fill="#E8A9A0"><rect x="92" y="42" width="14" height="12" rx="2"/><rect x="112" y="42" width="14" height="12" rx="2" fill="#93B08A"/><rect x="132" y="42" width="14" height="12" rx="2" fill="#F0E2C6"/><rect x="152" y="42" width="14" height="12" rx="2" fill="#E8B44A"/></g>
+          <use href="#horse" x="226" y="58" width="32" height="24" style="color:#C89B3C"/>
+          <text x="88" y="76" font-family="Bodoni Moda, serif" font-size="9.5" letter-spacing="2.5" fill="#E7C878">TAKE ONE HOME</text>
+        </svg>
+        <p class="role">Priority 6 &middot; test, don't commit</p>
+        <h4>The Prop Box</h4>
+        <p>A fully wrapped chest freezer placed in gourmet grocers and delicatessens, stocked with pints. The lowest-effort way to find out whether the brand travels beyond your own four walls.</p>
+        <ul>
+          <li>Test in six stores before committing to a retail sales team.</li>
+          <li>Cold-chain and stock rotation are the whole risk — one thawed pint costs you the account.</li>
+          <li>Only viable once Backstage is producing at scale.</li>
+        </ul>
+        <span class="cap">₹1.2 – 1.8 L per unit &middot; consignment</span>
+      </div>
+
+      <div class="card" style="grid-column:1/-1;display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start">
+        <svg viewBox="0 0 340 100" style="width:100%;height:auto" aria-hidden="true">
+          <rect width="340" height="100" rx="3" fill="#1B0507"/>
+          <rect x="60" y="14" width="220" height="72" rx="3" fill="url(#lacquer)" stroke="#C89B3C" stroke-width="1.5"/>
+          <g stroke="#8E6A22" stroke-width="1.5" fill="#2E1417">
+            <rect x="76" y="28" width="40" height="26" rx="2"/><rect x="124" y="28" width="40" height="26" rx="2"/><rect x="172" y="28" width="40" height="26" rx="2"/><rect x="220" y="28" width="40" height="26" rx="2"/>
+            <rect x="76" y="60" width="40" height="18" rx="2"/><rect x="124" y="60" width="40" height="18" rx="2"/><rect x="172" y="60" width="40" height="18" rx="2"/><rect x="220" y="60" width="40" height="18" rx="2"/>
+          </g>
+          <g fill="#C89B3C"><circle cx="96" cy="41" r="4"/><circle cx="144" cy="41" r="4"/><circle cx="192" cy="41" r="4"/><circle cx="240" cy="41" r="4"/></g>
+        </svg>
+        <div>
+        <p class="role">Priority 7 &middot; the experiment</p>
+        <h4>The Automat</h4>
+        <p>A 900 mm brass-and-lacquer vending wall of little glass doors, dropped into office lobbies, co-working floors and campus buildings. It is the one format that trades at 2 a.m., and it is a genuinely charming object — a mechanical version of the same idea as the ticket window.</p>
+        <ul>
+          <li>Unattended, so the only running costs are restocking and the site licence.</li>
+          <li>Restricted to pints and pre-packed bars; no scooping, no service.</li>
+          <li>Build one, place it in a single friendly building, and judge it on twelve weeks of data before you order a second.</li>
+        </ul>
+        <span class="cap">₹4 – 6 L per unit &middot; 900 × 800 mm &middot; unattended</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout"><b>My recommendation on sequencing:</b> the four formats you asked for are the right core. Of these seven, only <b>The Real Interval</b> and <b>Backstage</b> should be on the first-year plan — the cinema counter because the theme sells itself in that room, and the dark kitchen because every other format eventually needs somewhere to make product. The rest are worth revisiting once you have six sites trading.</div>
+  </div>
+</section>
+<hr class="rule">
+
+<!-- ============ COSTUME & PROGRAMME ============ -->
+<section id="costume">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">Wardrobe department</p>
+      <h2>Costume &amp; Programme</h2>
+      <p>The three items a guest actually takes home or photographs. These cost almost nothing next to the joinery and do a disproportionate amount of the brand's work — specify them at the same time as the fit-out, not after it.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <svg viewBox="0 0 300 190" style="width:100%;height:auto;margin-bottom:14px" aria-hidden="true">
+          <rect width="300" height="190" rx="3" fill="#1B0507"/>
+          <g transform="translate(74,20)">
+            <path d="M0 0h152v130H0z" fill="#F2E7D2"/>
+            <path d="M0 44h152" stroke="#7B1113" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <text x="76" y="26" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="11" letter-spacing="4" fill="#7B1113">ADMIT ONE</text>
+            <use href="#horse" x="49" y="48" width="54" height="41" style="color:#7B1113"/>
+            <text x="76" y="120" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="15" fill="#7B1113">THEATER</text>
+            <circle cx="0" cy="44" r="8" fill="#1B0507"/><circle cx="152" cy="44" r="8" fill="#1B0507"/>
+          </g>
+          <path d="M138 150l12 26 12-26z" fill="#E0C79B"/>
+          <circle cx="150" cy="150" r="15" fill="#E8A9A0"/><circle cx="142" cy="143" r="10" fill="#F2C0B8"/>
+        </svg>
+        <h4>The ticket-stub sleeve</h4>
+        <p>Every cone comes in a perforated ticket sleeve — tear the stub, keep it. Ten stubs collected in a season is a loyalty programme that needs no app.</p>
+        <span class="cap">300 gsm cream, 1-colour + perf die &middot; ~₹3.20 / unit at 50k</span>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 300 190" style="width:100%;height:auto;margin-bottom:14px" aria-hidden="true">
+          <rect width="300" height="190" rx="3" fill="#1B0507"/>
+          <path d="M96 46h108l-12 122H108z" fill="#F2E7D2"/>
+          <ellipse cx="150" cy="46" rx="54" ry="14" fill="#EDE0CB" stroke="#7B1113" stroke-width="1.5"/>
+          <path d="M96 46h108l-12 122H108z" fill="none" stroke="#7B1113" stroke-width="1.5"/>
+          <text x="150" y="76" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="8.5" letter-spacing="3" fill="#7B1113">TONIGHT ONLY</text>
+          <path d="M110 82h80" stroke="#7B1113" stroke-width="1"/>
+          <use href="#horse" x="126" y="88" width="50" height="38" style="color:#7B1113"/>
+          <text x="150" y="142" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="14" fill="#7B1113">THEATER</text>
+          <text x="150" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="1.5" fill="#7B1113">PISTACHIO</text>
+        </svg>
+        <h4>The playbill pint</h4>
+        <p>Set the lid and body as a 19th-century bill — flavour billed as the headline act, ingredients as the supporting cast, batch number as the performance date.</p>
+        <span class="cap">Uncoated cream board, spot varnish &middot; ~₹19 / unit at 20k</span>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 300 190" style="width:100%;height:auto;margin-bottom:14px" aria-hidden="true">
+          <rect width="300" height="190" rx="3" fill="#1B0507"/>
+          <ellipse cx="150" cy="34" rx="26" ry="16" fill="#7B1113"/><rect x="124" y="34" width="52" height="16" fill="#7B1113"/>
+          <rect x="124" y="46" width="52" height="6" fill="#C89B3C"/>
+          <circle cx="150" cy="72" r="17" fill="#E0C79B"/>
+          <path d="M150 90c-34 0-52 22-52 54v42h104v-42c0-32-18-54-52-54z" fill="#7B1113"/>
+          <path d="M150 90v96" stroke="#5E0A0D" stroke-width="2"/>
+          <path d="M150 90l-22 12v84M150 90l22 12v84" fill="none" stroke="#C89B3C" stroke-width="1.5"/>
+          <g fill="#C89B3C"><circle cx="140" cy="118" r="4"/><circle cx="140" cy="136" r="4"/><circle cx="140" cy="154" r="4"/><circle cx="160" cy="118" r="4"/><circle cx="160" cy="136" r="4"/><circle cx="160" cy="154" r="4"/></g>
+          <rect x="98" y="120" width="18" height="8" fill="#C89B3C"/><rect x="184" y="120" width="18" height="8" fill="#C89B3C"/>
+          <use href="#horse" x="168" y="98" width="26" height="20" style="color:#F0D89A"/>
+        </svg>
+        <h4>The usher</h4>
+        <p>Short oxblood jacket, double brass button row, cream shirt, pillbox cap with a brass horse pin. Staff are cast, not hired — the costume is what makes a queue feel like an event.</p>
+        <span class="cap">2 sets per person &middot; ~₹4,800 / set</span>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="rule">
+
+<!-- ============ MATRIX ============ -->
+<section id="matrix">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">For the founders</p>
+      <h2>All Twelve, Side by Side</h2>
+      <p>Every drawn option compared on the five numbers that decide which one to build first. Capex figures are all-in — fit-out plus core equipment — and exclude deposits, licences and working capital.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sheet</th><th>Format</th><th>Footprint</th><th>All-in capex</th><th>Staff / shift</th><th>Peak throughput</th><th>Time to open</th><th>Best used for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>I-A</th><td>The Concession</td><td class="num">40 sq ft</td><td class="num">₹11.5 – 17.5 L</td><td class="num">1 – 2</td><td class="num">60 – 90 /hr</td><td class="num">4 – 5 wks</td><td>Permanent ice cream inside an existing store</td></tr>
+          <tr><th>I-B</th><td>The Curtain-Call Cart</td><td class="num">14 sq ft</td><td class="num">₹5.5 – 9 L</td><td class="num">1</td><td class="num">30 – 45 /hr</td><td class="num">3 wks</td><td>Testing the whole idea for the least money</td></tr>
+          <tr><th>I-C</th><td>The Interval Bar</td><td class="num">95 sq ft</td><td class="num">₹21 – 32 L</td><td class="num">2</td><td class="num">45 – 70 /hr</td><td class="num">6 – 7 wks</td><td>Turning retail dwell time into a second sale</td></tr>
+          <tr><th>II-A</th><td>The Playhouse</td><td class="num">650 – 800 sq ft</td><td class="num">₹46 – 71 L</td><td class="num">3 – 4</td><td class="num">120 – 180 /hr</td><td class="num">10 – 14 wks</td><td>The template store — build this one first</td></tr>
+          <tr><th>II-B</th><td>The Matinee</td><td class="num">240 – 320 sq ft</td><td class="num">₹22 – 32 L</td><td class="num">2</td><td class="num">90 – 140 /hr</td><td class="num">6 – 8 wks</td><td>Multiplying density once a city knows you</td></tr>
+          <tr><th>II-C</th><td>The Grand Foyer</td><td class="num">1100 – 1500 sq ft</td><td class="num">₹90 – 140 L</td><td class="num">5 – 7</td><td class="num">200 – 280 /hr</td><td class="num">16 – 20 wks</td><td>One flagship per city that also produces</td></tr>
+          <tr><th>III-A</th><td>The Box Office</td><td class="num">100 sq ft</td><td class="num">₹15 – 23 L</td><td class="num">2 – 3</td><td class="num">150 – 220 /hr</td><td class="num">5 – 6 wks</td><td>Atrium positions with approach from all sides</td></tr>
+          <tr><th>III-B</th><td>The Marquee Window</td><td class="num">30 sq ft</td><td class="num">₹9 – 14 L</td><td class="num">1 – 2</td><td class="num">60 – 90 /hr</td><td class="num">4 wks</td><td>Cheapest entry into a premium mall</td></tr>
+          <tr><th>III-C</th><td>The Interval Cart</td><td class="num">18 sq ft</td><td class="num">₹6.5 – 9.5 L</td><td class="num">1</td><td class="num">40 – 60 /hr</td><td class="num">3 – 4 wks</td><td>Malls that will only licence a trolley</td></tr>
+          <tr><th>IV-A</th><td>The Caravan</td><td class="num">4 × 3 m pitch</td><td class="num">₹17 – 26 L</td><td class="num">2</td><td class="num">60 – 90 /hr</td><td class="num">8 – 10 wks</td><td>Opening a new city; events and hire income</td></tr>
+          <tr><th>IV-B</th><td>The Trunk Show</td><td class="num">3 × 3 m pitch</td><td class="num">₹7 – 11 L</td><td class="num">2</td><td class="num">50 – 80 /hr</td><td class="num">3 wks</td><td>Weekend fleas, fully off-grid</td></tr>
+          <tr><th>IV-C</th><td>The Grand Tour</td><td class="num">7 × 4 m pitch</td><td class="num">₹40 – 60 L</td><td class="num">3</td><td class="num">120 – 180 /hr</td><td class="num">12 – 16 wks</td><td>Festivals and anchor pitches at truck parks</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><b>Read these numbers as bands, not quotes.</b> They assume metro-India vendor rates at 2026 prices, imported display cabinets and locally fabricated joinery, and they exclude rent deposits, licences, working capital and the first three months of losses. Send Sheet SIGN-01 and any two format sheets to two fit-out vendors for a competitive quote before you commit any of this to a board deck.</div>
+  </div>
+</section>
+<hr class="rule">
+
+<!-- ============ ROLLOUT ============ -->
+<section id="rollout">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">Running order</p>
+      <h2>Which Door to Open First</h2>
+      <p>The sequence matters more than any single drawing in this pack. Each phase is designed to pay for, or de-risk, the one after it — and nothing expensive gets built until something cheap has proved the demand.</p>
+    </div>
+    <ol class="road">
+      <li>
+        <span class="ph">Phase 1 &middot; Weeks 0 – 6</span>
+        <h4>Tool the kit, not a store</h4>
+        <p>Appoint one signage fabricator. Sign off the palette against a physical lacquer sample under the store's own lighting — not on a screen. Tool all three halo-horse sizes and order the first bulb and brass batches. Nothing else starts until SIGN-01 is approved.</p>
+      </li>
+      <li>
+        <span class="ph">Phase 2 &middot; Weeks 4 – 14</span>
+        <h4>Two carts and a flea pitch</h4>
+        <p>Build two I-B trolleys and one IV-B Trunk Show. Trade the carts inside your existing stores and the stall at weekend fleas. Total exposure under ₹20 L, and by week 14 you have real numbers on flavour mix, price sensitivity, scooping speed and repeat rate.</p>
+      </li>
+      <li>
+        <span class="ph">Phase 3 &middot; Weeks 12 – 28</span>
+        <h4>The template store and the first mall</h4>
+        <p>Build one II-A Playhouse — this becomes the reference every later site is copied from — and place one III-A Box Office in a single strong mall. Run them side by side for a full quarter so you can compare high-street economics against licensed footfall honestly.</p>
+      </li>
+      <li>
+        <span class="ph">Phase 4 &middot; Weeks 24 – 44</span>
+        <h4>Backstage, and the first cinema counter</h4>
+        <p>Open the delivery kitchen so no site depends on another site's production. Sign one multiplex for The Real Interval. Add I-A Concession bays to the remaining stores now that the operation is proven and staff are trained.</p>
+      </li>
+      <li>
+        <span class="ph">Phase 5 &middot; Weeks 40 – 64</span>
+        <h4>Flagship, cluster and tour</h4>
+        <p>Commit to the II-C Grand Foyer only once the Playhouse has four quarters of trading behind it. Around it, cluster II-B Matinees at three to four per city, and put the IV-C truck on the festival calendar. This is the point where the brand becomes a network rather than a set of shops.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+<hr class="rule">
+
+<!-- ============ HANDOVER ============ -->
+<section id="handover">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">For the fit-out team</p>
+      <h2>What to Send the Vendor</h2>
+      <p>This pack is a design intent document, not a tender set. Before anyone quotes, issue the six bundles below — everything in them is either drawn here or a decision that has to be made before joinery is released.</p>
+    </div>
+    <div class="check">
+      <div>
+        <h4>01 &middot; Drawing set</h4>
+        <ul>
+          <li>This pack, plus the selected format sheet at A3</li>
+          <li>Measured site survey — walls, levels, slab soffit, existing services</li>
+          <li>Setting-out plan with the counter datum marked</li>
+          <li>Section through the counter and display well</li>
+          <li>Reflected ceiling plan showing bulb and track positions</li>
+        </ul>
+      </div>
+      <div>
+        <h4>02 &middot; Finishes schedule</h4>
+        <ul>
+          <li>PU lacquer RAL 3005, 90% gloss — approved physical sample, signed and dated</li>
+          <li>PVD antique brass sample on 1.2 mm SS, batch-matched</li>
+          <li>Terrazzo slab sample, pink chip, 20 mm, honed</li>
+          <li>Crushed velvet swatch for valances and banquettes</li>
+          <li>Reeded glass, 6 mm, 12 mm pitch</li>
+        </ul>
+      </div>
+      <div>
+        <h4>03 &middot; Signage pack</h4>
+        <ul>
+          <li>Sheet SIGN-01 with the size called out (360 / 600 / 1200 mm)</li>
+          <li>Vector artwork for the horse and both wordmarks</li>
+          <li>Blade sign drawing with the projection dimension</li>
+          <li>Municipal projection and illumination approval, where applicable</li>
+          <li>Named single fabricator for all sites</li>
+        </ul>
+      </div>
+      <div>
+        <h4>04 &middot; Lighting &amp; electrical</h4>
+        <ul>
+          <li>Connected load schedule per the format sheet</li>
+          <li>Bulb spec: G45 E14 2 W, 2200 K, 150 mm centres, chase driver</li>
+          <li>Product lighting: 3000 K, CRI &gt; 90, 12 W track spots</li>
+          <li>Separate circuits for compressors, soft-serve and signage</li>
+          <li>Day and night lighting scenes, pre-programmed before handover</li>
+        </ul>
+      </div>
+      <div>
+        <h4>05 &middot; Equipment &amp; cold chain</h4>
+        <ul>
+          <li>Display unit make, model, pan count and serve temperature</li>
+          <li>Condenser type — integral, remote or water-cooled</li>
+          <li>Rear plenum and grille dimensions</li>
+          <li>Fresh and waste water provision, or tank sizes for dry sites</li>
+          <li>Dipper-well drain route, confirmed on site before joinery</li>
+        </ul>
+      </div>
+      <div>
+        <h4>06 &middot; Commercial &amp; compliance</h4>
+        <ul>
+          <li>Landlord or mall fit-out guidelines and height caps</li>
+          <li>FSSAI licence and local food-vending permits</li>
+          <li>Fire NOC and any atrium load restrictions</li>
+          <li>Access windows for mall builds — usually 6 hours overnight</li>
+          <li>Defects liability and a named site engineer</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout"><b>One decision to make before anything else:</b> confirm the drain and the electrical load at each site. Across every format in this pack, those two items are what turn a five-week build into a nine-week build — never the joinery, and never the signage.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <svg class="horse" viewBox="0 0 240 180" aria-hidden="true" style="color:#C89B3C"><use href="#horse"/></svg>
+    THEATER Ice Cream &middot; Format &amp; Fit-out Playbook &middot; Rev A<br>
+    Design intent only — not for construction without a measured site survey
+  </div>
+</footer>
